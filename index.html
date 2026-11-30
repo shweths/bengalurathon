@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Bengalurathon 2027</title>
+<meta name="description" content="Bengalurathon 2027, a wild tango marathon in Bengaluru, India. January 22–24, 2027. 9th edition.">
+<meta property="og:title" content="Bengalurathon 2027 · Tango Marathon">
+<meta property="og:description" content="A wild tango experience in Bengaluru, India. January 22–24, 2027 · 9th edition.">
+<meta property="og:image" content="images/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an invitation to a tango marathon, lush and elegant
+   IDEA the jungle of Nagarhole at night: each day is an animal, each animal a poster
+   PICTURE the official jungle banner full width, then the four animal posters as the schedule
+   COLOUR deep forest #0c1d14 ground, leaf-cream ink, tiger orange accent, peacock blue support
+   TYPE Cormorant Garamond (the poster's serif) + Jost (the poster's geometric sans)
+   LAYOUT laptop: banner, then a fact bar; schedule as poster + text rows. phone: everything stacks, poster first */
+:root{color-scheme:dark;--bg:#0c1d14;--bg2:#12291c;--line:#2c4a37;--ink:#eef2e6;--soft:#b9c7b4;--orange:#f39a3d;--blue:#4ea3ff;--grey:#c5cbc9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(36px,5vw,56px);margin-bottom:.4em}
+h3{font-size:30px}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--bg2)}
+.btn{display:inline-block;background:var(--orange);color:#1a0f02;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1300px;margin:0 auto}
+.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--soft);font-size:15px}
+nav .links a:hover{color:var(--ink)}
+nav .btn{padding:9px 18px;font-size:15px}
+/* hero */
+.hero img{width:100%;aspect-ratio:1200/628;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:24px;align-items:center;padding-block:28px}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1;font-weight:600}
+.facts span{color:var(--soft);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about img{border-radius:6px;max-height:640px;width:auto;margin-inline:auto}
+.lead{font-size:20px;color:var(--ink)}
+.about p{color:var(--soft)}
+/* schedule */
+.days{display:grid;gap:clamp(36px,5vw,64px);margin-top:28px}
+.day{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.day img{border-radius:6px;width:100%;box-shadow:0 2px 0 var(--line)}
+.when{font-size:15px;color:var(--soft);margin-bottom:6px}
+.day h3{font-size:clamp(34px,4vw,48px)}
+.theme{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;margin:.2em 0 .9em;color:var(--c,var(--ink))}
+.slots{list-style:none;padding:0;margin:0 0 20px;border-top:1px solid var(--line)}
+.slots li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slots time{white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums;color:var(--c,var(--ink))}
+.code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.code div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.code small{display:block;color:var(--soft);font-size:13px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.note{color:var(--soft);font-size:15px}
+/* venues */
+.venues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.venue{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:28px}
+.venue address{font-style:normal;font-size:19px;margin:12px 0 16px}
+.venue p{color:var(--soft)}
+/* pricing */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);font-size:15px}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:14px}
+tr.now td{background:color-mix(in srgb,var(--orange) 12%,transparent)}
+.tag{display:inline-block;background:var(--orange);color:#1a0f02;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px}
+.pricegrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
+.aside{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:24px}
+.aside h3{font-size:26px;margin-bottom:.4em}
+.aside p{color:var(--soft);font-size:16px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.people{display:grid;gap:14px}
+.person{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.person a{text-decoration:none;white-space:nowrap}
+.person a:hover{text-decoration:underline}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts .btn{grid-column:1/-1;justify-self:start}
+ .pricegrid,.contact{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+ nav .links{display:none}
+ .about,.day,.venues{grid-template-columns:minmax(0,1fr)}
+ .about img{max-height:520px}
+ .day img{max-width:420px}
+ .code{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ table{font-size:14px}th,td{padding:10px 6px}
+}
+/* registration */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
+.reg-intro{position:sticky;top:90px}
+.sum{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:20px}
+.sum-row,.sum-total{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.sum-row span,.sum-total span{color:var(--soft)}
+.sum b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.sum-total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.sum-total b{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1;color:var(--orange)}
+.sum small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+form fieldset{border:1px solid var(--line);border-radius:8px;padding:20px clamp(16px,3vw,28px) 8px;margin:0 0 18px;background:var(--bg2)}
+legend{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;padding:0 8px;margin-left:-8px}
+.f{display:block;margin-bottom:18px}
+.f>span{display:block;font-weight:500;margin-bottom:8px}
+.f i{color:var(--orange);font-style:normal}
+.f em,.hint{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:6px}
+.hint{margin:0 0 16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.narrow{max-width:220px}
+input:not([type=radio]):not([type=checkbox]),textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #4b6b56;border-radius:6px;padding:11px 12px}
+input[type=file]{padding:9px}
+input:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+input.bad,.chips.bad label{border-color:#ff7a6b}
+input::placeholder{color:#7f927f}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #4b6b56;border-radius:999px;cursor:pointer;background:var(--bg)}
+.chips label:has(input:checked){border-color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--bg))}
+.chips label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
+.chips input{accent-color:var(--orange);margin:0;width:16px;height:16px}
+.sub{border-left:2px solid var(--line);padding-left:16px;margin-bottom:4px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.pay div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.pay small{display:block;color:var(--soft);font-size:13px}
+.pay b{display:block;font-weight:500;overflow-wrap:anywhere}
+#payAmount{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--orange);line-height:1.1}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.refund{margin:4px 0 16px;color:var(--soft);font-size:15px}
+.refund summary{cursor:pointer;color:var(--ink)}
+.errors{border:1px solid #ff7a6b;background:color-mix(in srgb,#ff7a6b 12%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.errors ul{margin:6px 0 0;padding-left:20px}
+.submit{border:0;font:inherit;font-weight:600;font-size:18px;padding:15px 30px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.done{background:var(--bg2);border:1px solid var(--orange);border-radius:8px;padding:28px}
+.done h3{font-size:40px;margin-bottom:.3em}
+.bank{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
+.bank small{color:var(--soft)}
+.bank dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0 0}
+.bank dt{color:var(--soft)}
+.bank dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:900px){.reg{grid-template-columns:minmax(0,1fr)}.reg-intro{position:static}}
+@media(max-width:600px){.row2,.pay{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top">Bengalurathon</a>
+  <div class="links">
+   <a href="#about">About</a>
+   <a href="#schedule">Schedule</a>
+   <a href="#venue">Venue</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#register">Register</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <a class="btn" href="#register">Register</a>
+ </nav>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <img src="images/banner.jpg" alt="Tango Marathon 2027, Bengalurathon. A wild tango experience in Bengaluru, India. January 22–24, 9th edition. A misty jungle with a tiger, elephants, leopards, a deer and a peacock.">
+ </section>
+
+ <section class="band alt" style="padding-block:0">
+  <div class="wrap facts">
+   <div><b>Jan 22–24, 2027</b><span>Friday to Sunday</span></div>
+   <div><b>9th edition</b><span>Tango marathon</span></div>
+   <div><b>Eden Park</b><span>Cunningham Rd, Bengaluru</span></div>
+   <div><b>+ After party</b><span>All-night farmhouse milonga</span></div>
+   <a class="btn" href="#pricing">See prices</a>
+  </div>
+ </section>
+
+ <section class="band" id="about">
+  <div class="wrap about">
+   <div>
+    <h2>A wild tango experience in Bengaluru</h2>
+    <p class="lead">Three days of tango, great DJs, buffet dinners and a jungle-themed dress code for every night.</p>
+    <p>This year's marathon is inspired by <strong>Nagarhole National Park &amp; Tiger Reserve</strong>, in the lush Western Ghats not far from Bengaluru. Each night belongs to one of its animals: the tiger, the peacock and the elephant. After the marathon, Saya the elusive panther hosts an all-night milonga at a farmhouse outside the city.</p>
+    <p>If you're travelling to Bengaluru, please make time to visit Nagarhole.</p>
+    <a class="btn ghost" href="#schedule">See the schedule</a>
+   </div>
+   <img src="images/cover.jpg" alt="Bengalurathon 2027 poster: inspired by Nagarhole National Park and Tiger Reserve" loading="lazy">
+  </div>
+ </section>
+
+ <section class="band alt" id="schedule">
+  <div class="wrap">
+   <h2>Schedule</h2>
+   <p class="note">Buffet dinner is served at 7:30 PM every marathon night and is included in all prices.</p>
+
+   <div class="days">
+    <article class="day" style="--c:var(--orange)">
+     <img src="images/friday.jpg" alt="Friday poster with a tiger" loading="lazy">
+     <div>
+      <div class="when">Friday · January 22 · 6 PM – 12 AM</div>
+      <h3>Friday: the tiger</h3>
+      <div class="theme">Wild yet graceful</div>
+      <ul class="slots">
+       <li><time>6 PM – 12 AM</time><span>DJ Lucia Mirzan (Romania)</span></li>
+      </ul>
+      <div class="code">
+       <div><small>Dress code</small>Saree &amp; kurta</div>
+       <div><small>Colour code</small><span class="swatch"></span>Orange</div>
+       <div><small>Dinner</small>7:30 PM</div>
+      </div>
+     </div>
+    </article>
+
+    <article class="day" style="--c:var(--blue)">
+     <img src="images/saturday.jpg" alt="Saturday poster with a peacock" loading="lazy">
+     <div>
+      <div class="when">Saturday · January 23 · 4 PM – 12 AM</div>
+      <h3>Saturday: the peacock</h3>
+      <div class="theme">Elegance in every feather</div>
+      <ul class="slots">
+       <li><time>4 PM – 8 PM</time><span>DJ Shreya Shah (India)</span></li>
+       <li><time>8 PM – 12 AM</time><span>DJ Una Chen (India)</span></li>
+      </ul>
+      <div class="code">
+       <div><small>Dress code</small>Flashy elegance</div>
+       <div><small>Colour code</small><span class="swatch"></span>Peacock blue</div>
+       <div><small>Dinner</small>7:30 PM</div>
+      </div>
+     </div>
+    </article>
+
+    <article class="day" style="--c:var(--grey)">
+     <img src="images/sunday.jpg" alt="Sunday poster with an elephant" loading="lazy">
+     <div>
+      <div class="when">Sunday · January 24 · 4 PM – 12 AM</div>
+      <h3>Sunday: the elephant</h3>
+      <div class="theme">Grounded, gentle grace</div>
+      <ul class="slots">
+       <li><time>4 PM – 8 PM</time><span>DJ Shrek (India)</span></li>
+       <li><time>8 PM – 12 AM</time><span>DJ Nayan Momaya (India)</span></li>
+      </ul>
+      <div class="code">
+       <div><small>Dress code</small>Gracefully majestic</div>
+       <div><small>Colour code</small><span class="swatch"></span>Grey</div>
+       <div><small>Dinner</small>7:30 PM</div>
+      </div>
+     </div>
+    </article>
+
+    <article class="day" style="--c:#9fd6a8">
+     <img src="images/afterparty.jpg" alt="After party poster with Saya the black panther" loading="lazy">
+     <div>
+      <div class="when">January 25 – 26 · 8 PM – 10 AM</div>
+      <h3>After party: Saya the elusive panther</h3>
+      <div class="theme">All-night farmhouse milonga</div>
+      <ul class="slots">
+       <li><time>8 PM – 10 AM</time><span>DJs Kunal &amp; Rajesh</span></li>
+      </ul>
+      <p>Get ready for a magical night of dancing on the outskirts of Bengaluru, surrounded by nature and music. Dance under the stars and keep the magic alive until sunrise and beyond. It's a <strong>potluck party</strong>, so bring something to share.</p>
+      <p class="note"><strong>Please note:</strong> you're unlikely to meet Saya, but leopards do live in the area, so don't wander outside the farmhouse late at night.</p>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="venue">
+  <div class="wrap">
+   <h2>Venues</h2>
+   <div class="venues">
+    <div class="venue alt">
+     <div class="when">Marathon · January 22–24</div>
+     <h3>Eden Park Restaurant</h3>
+     <address>21/1, Cunningham Road (1st floor)<br>Bengaluru, India</address>
+     <p>All three marathon nights and the buffet dinners take place here, in central Bengaluru.</p>
+    </div>
+    <div class="venue alt">
+     <div class="when">After party · January 25–26</div>
+     <h3>Farmhouse milonga</h3>
+     <address>A few minutes' walk from Sky Blue Orchids<br>No 25 &amp; 26, Hanumanhalli<br>Kanakapura, Karnataka 562117</address>
+     <p>We'll share the exact Google Maps location after you register, and we'll help organise ride shares.</p>
+     <p>The farmhouse has 2 bedrooms, so a few people can rest on the floor between dances. If you want proper rest, please book a room at Sky Blue Orchids resort.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" id="pricing">
+  <div class="wrap">
+   <h2>Pricing</h2>
+   <p class="note">Buffet dinner is included in all prices. Prices are per person.</p>
+   <div class="pricegrid">
+    <div class="scroll">
+     <table>
+      <thead><tr><th>Ticket</th><th>Dates</th><th>3 days</th><th>2 days</th><th>1 day</th></tr></thead>
+      <tbody>
+       <tr data-from="2026-12-10" data-to="2027-01-01"><td>Early bird</td><td>Dec 10 – Jan 1</td><td>₹5,000</td><td>₹4,200</td><td>₹2,100</td></tr>
+       <tr data-from="2027-01-02" data-to="2027-01-15"><td>Second in line</td><td>Jan 2 – Jan 15</td><td>₹5,500</td><td>₹4,800</td><td>₹2,400</td></tr>
+       <tr data-from="2027-01-16" data-to="2027-01-24"><td>Final price</td><td>Jan 16 – at the door</td><td>₹6,300</td><td>₹5,200</td><td>₹2,600</td></tr>
+       <tr data-from="2026-11-28" data-to="2027-01-15"><td>International<small>Visitors from abroad</small></td><td>Nov 28 – Jan 15</td><td>₹7,000</td><td>₹5,400</td><td>₹2,700</td></tr>
+       <tr data-from="2027-01-16" data-to="2027-01-24"><td>International<small>Visitors from abroad</small></td><td>Jan 16 – at the door</td><td>₹8,000</td><td>₹7,000</td><td>₹3,500</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="aside">
+     <h3>After party: by donation</h3>
+     <p>Please include your donation for the after party when you pay for the marathon. It helps us with logistics.</p>
+     <h3 style="margin-top:20px">Why international pricing?</h3>
+     <p>We charge visitors from abroad slightly more so the event stays affordable for everyone. Please contact us if you have questions.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="register">
+  <div class="wrap reg">
+   <div class="reg-intro">
+    <h2>Register</h2>
+    <p class="lead">Pick your days, pay by UPI or PayPal, and upload a screenshot of the payment. We'll confirm your pass by email.</p>
+    <div class="sum" aria-live="polite">
+     <div class="sum-row"><span>Pass</span><b id="sumPass">Choose your days</b></div>
+     <div class="sum-row" id="sumDonRow" hidden><span>Donation</span><b id="sumDon"></b></div>
+     <div class="sum-row" id="sumSpoRow" hidden><span>Sponsorship</span><b id="sumSpo"></b></div>
+     <div class="sum-total"><span>Total to pay</span><b id="sumTotal">₹0</b></div>
+     <small id="sumTier"></small>
+    </div>
+   </div>
+
+   <div class="reg-main">
+   <form id="regForm" novalidate>
+    <fieldset>
+     <legend>Your details</legend>
+     <div class="row2">
+      <label class="f"><span>Name <i>*</i></span><input id="name" name="name" required autocomplete="name"></label>
+      <label class="f"><span>Email <i>*</i></span><input id="email" name="email" type="email" required autocomplete="email"></label>
+     </div>
+     <div class="row2">
+      <label class="f"><span>Mobile number <i>*</i></span><input id="mobile" name="mobile" type="tel" required inputmode="tel" autocomplete="tel" placeholder="9876543210 or +14155552671"><em>Indian mobile (10 digits), or international with + and country code. No spaces.</em></label>
+      <label class="f"><span>City <i>*</i></span><input id="city" name="city" required autocomplete="address-level2"></label>
+     </div>
+     <div class="f"><span>Are you a <i>*</i></span>
+      <div class="chips">
+       <label><input type="radio" name="role" value="Leader">Leader</label>
+       <label><input type="radio" name="role" value="Follower">Follower</label>
+       <label><input type="radio" name="role" value="Both">Both</label>
+      </div>
+     </div>
+     <div class="f"><span>Joining from <i>*</i></span>
+      <div class="chips">
+       <label><input type="radio" name="residency" value="India" checked>India</label>
+       <label><input type="radio" name="residency" value="Abroad">Abroad (NRI / international)</label>
+      </div>
+     </div>
+    </fieldset>
+
+    <fieldset>
+     <legend>Your pass</legend>
+     <div class="f"><span>Which days will you dance? <i>*</i></span>
+      <div class="chips">
+       <label><input type="checkbox" name="days" value="Fri 22 Jan">Fri 22 Jan · Tiger</label>
+       <label><input type="checkbox" name="days" value="Sat 23 Jan">Sat 23 Jan · Peacock</label>
+       <label><input type="checkbox" name="days" value="Sun 24 Jan">Sun 24 Jan · Elephant</label>
+      </div>
+      <em>Buffet dinner is included every day.</em>
+     </div>
+     <div class="f"><span>Partilonga after party, Jan 25–26 <i>*</i></span>
+      <div class="chips">
+       <label><input type="radio" name="partilonga" value="Yes">Yay, I'll be there!</label>
+       <label><input type="radio" name="partilonga" value="No">No, I can't make it</label>
+      </div>
+     </div>
+     <div class="sub" data-show="partilonga=Yes" hidden>
+      <div class="row2">
+       <div class="f"><span>I need a ride to the farmhouse</span>
+        <div class="chips"><label><input type="radio" name="needRide" value="Yes">Yes</label><label><input type="radio" name="needRide" value="No">No</label></div>
+       </div>
+       <div class="f"><span>I can give someone a ride</span>
+        <div class="chips"><label><input type="radio" name="giveRide" value="Yes">Yes</label><label><input type="radio" name="giveRide" value="No">No</label></div>
+       </div>
+      </div>
+      <label class="f narrow" data-show="giveRide=Yes" hidden><span>How many can tag along?</span><input id="seats" name="seats" type="number" min="1" max="8" step="1" inputmode="numeric"></label>
+     </div>
+    </fieldset>
+
+    <fieldset>
+     <legend>Donation &amp; sponsoring</legend>
+     <p class="hint">Your generosity can give someone a great dancing experience.</p>
+     <div class="row2">
+      <div>
+       <div class="f"><span>I'd like to donate</span>
+        <div class="chips"><label><input type="radio" name="donate" value="Yes">Yes</label><label><input type="radio" name="donate" value="No">No</label></div>
+       </div>
+       <label class="f" data-show="donate=Yes" hidden><span>Donation amount (₹) <i>*</i></span><input id="donation" name="donation" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div>
+      <div>
+       <div class="f"><span>I'd like to sponsor someone's pass</span>
+        <div class="chips"><label><input type="radio" name="sponsor" value="Yes">Yes</label><label><input type="radio" name="sponsor" value="No">No</label></div>
+       </div>
+       <label class="f" data-show="sponsor=Yes" hidden><span>Sponsorship amount (₹) <i>*</i></span><input id="sponsorship" name="sponsorship" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div>
+     </div>
+    </fieldset>
+
+    <fieldset>
+     <legend>Hosting &amp; being hosted</legend>
+     <div class="row2">
+      <div>
+       <div class="f"><span>I live in Bengaluru and can host</span>
+        <div class="chips"><label><input type="radio" name="canHost" value="Yes">Yes!</label><label><input type="radio" name="canHost" value="No">No</label></div>
+       </div>
+       <label class="f" data-show="canHost=Yes" hidden><span>How many can you host?</span><input id="hostCount" name="hostCount" type="number" min="1" max="10" step="1" inputmode="numeric"></label>
+      </div>
+      <div class="f"><span>Would you like to be hosted?</span>
+       <div class="chips"><label><input type="radio" name="wantsHost" value="Yes">It'd be great if I can be hosted</label><label><input type="radio" name="wantsHost" value="No">No, I'm covered</label></div>
+      </div>
+     </div>
+    </fieldset>
+
+    <fieldset>
+     <legend>Payment</legend>
+     <div class="pay">
+      <div><small>Amount to pay</small><b id="payAmount">₹0</b></div>
+      <div><small>UPI</small><b>sm.zeal@oksbi</b><b>sm.zeal-1@okhdfcbank</b></div>
+      <div><small>PayPal</small><b>Dhulerb@gmail.com</b></div>
+     </div>
+     <p class="hint">Paying by bank transfer (NEFT)? The bank details appear as soon as you've registered, or ask us on WhatsApp.</p>
+     <label class="f"><span>Screenshot of your payment confirmation <i>*</i></span>
+      <input id="file" name="file" type="file" accept="image/*,application/pdf">
+      <em>One image or PDF, up to 10 MB.</em>
+     </label>
+     <label class="f"><span>UPI / transaction reference (optional)</span><input id="paymentRef" name="paymentRef" autocomplete="off"></label>
+     <label class="f"><span>Comments / notes</span><textarea id="comments" name="comments" rows="3"></textarea></label>
+     <label class="trap" aria-hidden="true">Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+     <details class="refund"><summary>Refund policy</summary>
+      <ul><li>100% refund if you cancel on or before 5 January 2027.</li><li>50% refund if you cancel on or before 10 January 2027.</li><li>No refund for cancellations from 18 January 2027.</li><li>Refunds are processed within 5 days after the event.</li></ul>
+     </details>
+    </fieldset>
+
+    <div class="errors" id="errors" role="alert" hidden></div>
+    <button class="btn submit" id="submitBtn" type="submit">Register · <span id="btnTotal">₹0</span></button>
+   </form>
+
+   <div class="done" id="done" hidden tabindex="-1">
+    <h3>You're registered!</h3>
+    <p>Thank you, <span id="doneName"></span>. We've emailed you a copy of your registration. We'll check your payment and confirm your pass.</p>
+    <div class="bank" id="bank" hidden>
+     <small>Bank transfer (NEFT) details</small>
+     <dl id="bankList"></dl>
+    </div>
+    <p class="note">Questions? WhatsApp +91 98802 97101 or email bengalurathon.tango@gmail.com.</p>
+   </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" id="contact">
+  <div class="wrap contact">
+   <div>
+    <h2>Contact</h2>
+    <p class="lead">Questions about passes, hosting or the after party? Message one of the organizers or email us.</p>
+    <div class="ctas">
+     <a class="btn" href="https://wa.me/919880297101">WhatsApp Shwetha</a>
+     <a class="btn ghost" href="mailto:bengalurathon.tango@gmail.com">Email us</a>
+    </div>
+   </div>
+   <div class="people">
+    <div class="person"><span>Shwetha (India)</span><a href="tel:+919880297101">+91 98802 97101</a></div>
+    <div class="person"><span>Babitha (US)</span><a href="tel:+19172512315">+1 917 251 2315</a></div>
+    <div class="person"><span>Email</span><a href="mailto:bengalurathon.tango@gmail.com">bengalurathon.tango@gmail.com</a></div>
+    <div class="person"><span>Facebook</span><span>Bengalurathon</span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <span>Bengalurathon 2027 · Tango Marathon · 9th edition</span>
+  <span>January 22–24, 2027 · Bengaluru, India</span>
+ </div>
+</footer>
+
+<script>
+{
+ // Highlight the ticket rows that are on sale today.
+ const today = new Date().toISOString().slice(0, 10);
+ document.querySelectorAll('tr[data-from]').forEach(tr => {
+  if (today >= tr.dataset.from && today <= tr.dataset.to) {
+   tr.classList.add('now');
+   const tag = document.createElement('span');
+   tag.className = 'tag';
+   tag.textContent = 'On sale';
+   tr.cells[0].firstChild.after(tag);
+  }
+ });
+}
+</script>
+<script>
+{
+ // ===== Registration =====
+ // Paste the Google Apps Script web app URL (ends in /exec) between the quotes:
+ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxaj1TeOBcrn60vb4gpNAEt9lBr44_1eZBz04Qq62pZCdVWmEC0Be3hUxsIxKSkHdOYg/exec';
+
+ const PRICES = {
+  early:     {label: 'Early bird price (until Jan 1)',        1: 2100, 2: 4200, 3: 5000},
+  second:    {label: 'Second-in-line price (Jan 2 – 15)',     1: 2400, 2: 4800, 3: 5500},
+  final:     {label: 'Final price (from Jan 16)',             1: 2600, 2: 5200, 3: 6300},
+  intlEarly: {label: 'International price (until Jan 15)',    1: 2700, 2: 5400, 3: 7000},
+  intlFinal: {label: 'International price (from Jan 16)',     1: 3500, 2: 7000, 3: 8000}
+ };
+ const MOBILE = /^([6-9][0-9]{9}|\+[1-9][0-9]{7,14})$/;
+ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+ const MAX_FILE = 10 * 1024 * 1024;
+
+ const form = document.getElementById('regForm');
+ const $ = id => document.getElementById(id);
+ const val = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+ const days = () => [...form.querySelectorAll('input[name="days"]:checked')].map(i => i.value);
+ const num = id => Math.max(0, Math.round(Number($(id).value) || 0));
+ const rupees = n => '₹' + n.toLocaleString('en-IN');
+
+ function tier() {
+  const t = new Date().toISOString().slice(0, 10);
+  if (val('residency') === 'Abroad') return t <= '2027-01-15' ? 'intlEarly' : 'intlFinal';
+  if (t <= '2027-01-01') return 'early';
+  return t <= '2027-01-15' ? 'second' : 'final';
+ }
+
+ function calc() {
+  const n = days().length;
+  const p = PRICES[tier()];
+  const pass = n ? p[n] : 0;
+  const donation = val('donate') === 'Yes' ? num('donation') : 0;
+  const sponsorship = val('sponsor') === 'Yes' ? num('sponsorship') : 0;
+  return {n, pass, donation, sponsorship, total: pass + donation + sponsorship, label: p.label};
+ }
+
+ function update() {
+  // show / hide follow-up questions
+  form.querySelectorAll('[data-show]').forEach(el => {
+   const [name, want] = el.dataset.show.split('=');
+   const show = val(name) === want && !el.parentElement.closest('[hidden]');
+   el.hidden = !show;
+   if (!show) el.querySelectorAll('input').forEach(i => {
+    if (i.type === 'radio' || i.type === 'checkbox') i.checked = false; else i.value = '';
+   });
+  });
+  const c = calc();
+  $('sumPass').textContent = c.n ? `${c.n} day${c.n > 1 ? 's' : ''} · ${rupees(c.pass)}` : 'Choose your days';
+  $('sumDonRow').hidden = !c.donation; $('sumDon').textContent = rupees(c.donation);
+  $('sumSpoRow').hidden = !c.sponsorship; $('sumSpo').textContent = rupees(c.sponsorship);
+  $('sumTotal').textContent = $('payAmount').textContent = $('btnTotal').textContent = rupees(c.total);
+  $('sumTier').textContent = c.label + '. Buffet dinner included.';
+ }
+ form.addEventListener('input', update);
+ form.addEventListener('change', update);
+ update();
+
+ function check() {
+  const errs = [];
+  form.querySelectorAll('.bad').forEach(e => e.classList.remove('bad'));
+  const need = (ok, msg, el) => { if (!ok) { errs.push(msg); el && el.classList.add('bad'); } };
+  need($('name').value.trim(), 'Please enter your name.', $('name'));
+  need(EMAIL.test($('email').value.trim()), 'Please enter a valid email address.', $('email'));
+  need(MOBILE.test($('mobile').value.trim()), 'Please enter a valid mobile number: 10 digits for India, or + and country code for international.', $('mobile'));
+  need($('city').value.trim(), 'Please enter your city.', $('city'));
+  const chips = n => form.querySelector(`input[name="${n}"]`).closest('.chips');
+  need(val('role'), 'Please choose Leader, Follower or Both.', chips('role'));
+  need(days().length, 'Please choose at least one day.', chips('days'));
+  need(val('partilonga'), 'Please tell us if you are coming to the Partilonga.', chips('partilonga'));
+  if (val('donate') === 'Yes') need(num('donation') > 0, 'Please enter your donation amount.', $('donation'));
+  if (val('sponsor') === 'Yes') need(num('sponsorship') > 0, 'Please enter your sponsorship amount.', $('sponsorship'));
+  const f = $('file').files[0];
+  need(f, 'Please upload a screenshot of your payment.', $('file'));
+  if (f) need(f.size <= MAX_FILE, 'The screenshot is larger than 10 MB. Please upload a smaller file.', $('file'));
+  if (f) need(/^image\//.test(f.type) || f.type === 'application/pdf', 'The screenshot must be an image or a PDF.', $('file'));
+  return errs;
+ }
+
+ function showErrors(list) {
+  const box = $('errors');
+  box.hidden = !list.length;
+  box.innerHTML = '';
+  if (!list.length) return;
+  box.append(list.length > 1 ? 'Please fix these:' : '');
+  const ul = document.createElement('ul');
+  list.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  box.append(ul);
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
+ }
+
+ const readFile = f => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(String(r.result).split(',')[1]);
+  r.onerror = () => rej(new Error('Could not read the screenshot file.'));
+  r.readAsDataURL(f);
+ });
+
+ form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const errs = check();
+  if (errs.length) return showErrors(errs);
+  if (!SCRIPT_URL) return showErrors(['Online registration isn\'t switched on yet. Please WhatsApp +91 98802 97101 or email bengalurathon.tango@gmail.com to register.']);
+  showErrors([]);
+  const btn = $('submitBtn');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+   const c = calc();
+   const f = $('file').files[0];
+   const data = {
+    name: $('name').value.trim(), email: $('email').value.trim(), mobile: $('mobile').value.trim(),
+    city: $('city').value.trim(), role: val('role'), residency: val('residency'),
+    days: days().join(', '), pass: `${c.n}-day pass`, passPrice: c.pass,
+    partilonga: val('partilonga'), needRide: val('needRide'), giveRide: val('giveRide'), seats: $('seats').value,
+    donate: val('donate'), donation: c.donation, sponsor: val('sponsor'), sponsorship: c.sponsorship,
+    canHost: val('canHost'), hostCount: $('hostCount').value, wantsHost: val('wantsHost'),
+    total: c.total, paymentRef: $('paymentRef').value.trim(), comments: $('comments').value.trim(),
+    website: $('website').value,
+    file: {name: f.name, type: f.type, data: await readFile(f)}
+   };
+   // text/plain keeps this a "simple" request that Google Apps Script accepts from any website
+   const r = await fetch(SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+   const out = await r.json();
+   if (!out.ok) throw new Error(out.error || 'Something went wrong.');
+   $('doneName').textContent = data.name;
+   if (out.bank) {
+    const rows = [['Account holder', out.bank.holder], ['Account number', out.bank.account], ['IFSC', out.bank.ifsc], ['Bank', out.bank.bank], ['Branch', out.bank.branch]];
+    const dl = $('bankList'); dl.innerHTML = '';
+    rows.forEach(([k, v]) => { if (!v) return; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+    $('bank').hidden = false;
+   }
+   form.hidden = true;
+   $('done').hidden = false;
+   $('done').focus();
+  } catch (err) {
+   showErrors(['Your registration could not be sent (' + err.message + '). Please try again, or WhatsApp +91 98802 97101.']);
+  } finally {
+   btn.disabled = false;
+   btn.innerHTML = 'Register · <span id="btnTotal"></span>';
+   update();
+  }
+ });
+}
+</script>
+</body>
+</html>
