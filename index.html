@@ -126,14 +126,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .tango .arm{stroke-width:8}
 .tango .shoe{stroke-width:6}
 .tango .shoe.f{stroke:var(--orange);stroke-width:5}
+.tango .heel{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round}
 .tango circle{fill:var(--ink)}
 .tango .dress{fill:#2a6fdb}
 .tango .couple{transform-box:view-box;transform-origin:200px 268px;animation:sway 4s ease-in-out infinite alternate}
 .tango .thigh{transform-box:view-box;transform-origin:230px 160px;animation:thigh 4s ease-in-out infinite}
 .tango .shin{transform-box:view-box;transform-origin:234px 210px;animation:shin 4s ease-in-out infinite}
-.tango .step{opacity:0;animation:step 6.4s linear infinite}
+.tango .step{opacity:0;animation:step 6s linear infinite}
 .tango .step ellipse{fill:var(--ink)}
-.tango .step.f ellipse{fill:var(--orange)}
+.tango .step.f ellipse,.tango .step.f circle{fill:var(--orange)}
 @keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 @keyframes thigh{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-38deg)}72%{transform:rotate(-30deg)}86%{transform:rotate(0)}}
 @keyframes shin{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-95deg)}72%{transform:rotate(-70deg)}86%{transform:rotate(0)}}
@@ -234,7 +235,7 @@ input::placeholder{color:#7f927f}
     <p class="note">Friday 6 PM – 12 AM · Saturday and Sunday 4 PM – 12 AM · Partilonga till sunrise</p>
    </div>
    <div class="tango-fig">
-    <svg viewBox="0 0 560 300" role="img" aria-label="Animated tango couple in a close embrace. The follower flicks her leg in a boleo while a trail of ocho footsteps appears beside them.">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Animated tango couple in a close embrace. The follower flicks her leg in a boleo while a trail of walking footsteps appears beside them: the leader walking forward, the follower walking backward.">
      <line class="floor" x1="40" y1="270" x2="530" y2="270"/>
      <g class="couple">
       <!-- leader -->
@@ -249,13 +250,13 @@ input::placeholder{color:#7f927f}
       </g>
       <!-- follower -->
       <g class="follower">
-       <path class="limb thin" d="M224 160 L226 212 L222 262"/>
-       <path class="shoe f" d="M223 265 L207 265 M224 264 L227 270"/>
+       <path class="limb thin" d="M224 160 L226 212 L223 256"/>
+       <path class="shoe f" d="M224 256 L208 267"/><path class="heel" d="M225 257 L226 269"/>
        <g class="thigh">
         <path class="limb thin" d="M230 160 L234 210"/>
         <g class="shin">
-         <path class="limb thin" d="M234 210 L238 260"/>
-         <path class="shoe f" d="M239 263 L224 263"/>
+         <path class="limb thin" d="M234 210 L238 254"/>
+         <path class="shoe f" d="M239 254 L223 265"/><path class="heel" d="M240 255 L241 267"/>
         </g>
        </g>
        <path class="dress" d="M210 130 L238 130 Q252 170 266 214 Q240 224 212 216 Q214 172 210 130 Z"/>
@@ -593,15 +594,18 @@ input::placeholder{color:#7f927f}
 </script>
 <script>
 {
- // Ocho footsteps: alternating left/right steps moving along the line of dance.
+ // Walking steps along the line of dance: 2 leader steps (white, toes forward),
+ // then 2 follower steps (orange, walking backward so toes point back), and so on.
  const g = document.getElementById('steps');
  if (g) {
-  const n = 8, x0 = 310, dx = 30;
+  const n = 10, x0 = 300, dx = 23;
   g.innerHTML = Array.from({length: n}, (_, i) => {
-   const up = i % 2;
-   const x = x0 + i * dx, y = up ? 214 : 250, a = up ? 60 : 120;
-   return `<g class="step${up ? ' f' : ''}" style="animation-delay:${(i * 0.8).toFixed(1)}s" transform="translate(${x} ${y}) rotate(${a})">` +
-    `<ellipse cx="0" cy="-6" rx="5" ry="9"/><ellipse cx="0" cy="9" rx="3.5" ry="4"/></g>`;
+   const follower = Math.floor(i / 2) % 2 === 1;
+   const x = x0 + i * dx, y = i % 2 ? 222 : 240;
+   const a = follower ? -90 : 90;
+   return `<g class="step${follower ? ' f' : ''}" style="animation-delay:${(i * 0.6).toFixed(1)}s" transform="translate(${x} ${y}) rotate(${a})">` +
+    `<ellipse cx="0" cy="-5" rx="4.5" ry="8"/>` +
+    (follower ? `<circle cx="0" cy="10" r="1.8"/>` : `<ellipse cx="0" cy="8" rx="3.2" ry="3.6"/>`) + `</g>`;
   }).join('');
  }
 }
