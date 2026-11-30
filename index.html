@@ -168,6 +168,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .tstep .w{fill:#eef2e6}.tstep .o{fill:var(--orange)}
 .celebrate{width:120px;height:130px;display:block;margin-bottom:6px;transform-origin:50% 100%;animation:sway 1.6s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.celebrate{animation:none}.tstep{transition:none}}
+.closed{background:var(--bg2);border:1px solid var(--orange);border-radius:8px;padding:28px}
+.closed h3{font-size:38px;margin-bottom:.3em}
 /* registration */
 .reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
 .reg-intro{position:sticky;top:90px}
@@ -511,7 +513,7 @@ input::placeholder{color:#7f927f}
        <tr data-from="2026-12-10" data-to="2027-01-01"><td>Early bird</td><td>Dec 10 – Jan 1</td><td>₹5,000</td><td>₹4,200</td><td>₹2,100</td></tr>
        <tr data-from="2027-01-02" data-to="2027-01-15"><td>Second in line</td><td>Jan 2 – Jan 15</td><td>₹5,500</td><td>₹4,800</td><td>₹2,400</td></tr>
        <tr data-from="2027-01-16" data-to="2027-01-24"><td>Final price</td><td>Jan 16 – at the door</td><td>₹6,300</td><td>₹5,200</td><td>₹2,600</td></tr>
-       <tr data-from="2026-11-28" data-to="2027-01-15"><td>International<small>Visitors from abroad</small></td><td>Nov 28 – Jan 15</td><td>₹7,000</td><td>₹5,400</td><td>₹2,700</td></tr>
+       <tr data-from="2026-12-10" data-to="2027-01-15"><td>International<small>Visitors from abroad</small></td><td>Dec 10 – Jan 15</td><td>₹7,000</td><td>₹5,400</td><td>₹2,700</td></tr>
        <tr data-from="2027-01-16" data-to="2027-01-24"><td>International<small>Visitors from abroad</small></td><td>Jan 16 – at the door</td><td>₹8,000</td><td>₹7,000</td><td>₹3,500</td></tr>
       </tbody>
      </table>
@@ -566,6 +568,11 @@ input::placeholder{color:#7f927f}
    </div>
 
    <div class="reg-main">
+   <div class="closed" id="regClosed" hidden>
+    <h3 id="closedTitle"></h3>
+    <p id="closedText"></p>
+    <p class="note">Questions? WhatsApp +91 98802 97101 or email bengalurathon.tango@gmail.com.</p>
+   </div>
    <form id="regForm" novalidate>
     <fieldset>
      <legend>Your details</legend>
@@ -768,6 +775,21 @@ input::placeholder{color:#7f927f}
  const MOBILE = /^([6-9][0-9]{9}|\+[1-9][0-9]{7,14})$/;
  const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  const MAX_FILE = 10 * 1024 * 1024;
+ const OPENS = '2026-12-10', CLOSES = '2027-01-24'; // registration window, India time
+
+ {
+  const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});
+  const box = document.getElementById('regClosed');
+  if (today < OPENS || today > CLOSES) {
+   const early = today < OPENS;
+   document.getElementById('closedTitle').textContent = early ? 'Registration opens on 10 December' : 'Registration has closed';
+   document.getElementById('closedText').textContent = early
+    ? 'Online registration is open from 10 December 2026 to 24 January 2027. Early bird prices apply from 10 December to 1 January.'
+    : 'Online registration closed on 24 January 2027. Thank you to everyone who danced with us!';
+   box.hidden = false;
+   document.getElementById('regForm').hidden = true;
+  }
+ }
 
  const form = document.getElementById('regForm');
  const $ = id => document.getElementById(id);
