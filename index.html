@@ -113,6 +113,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  body{font-size:16px}
  table{font-size:14px}th,td{padding:10px 6px}
 }
+/* tango animation */
+.tango{border-bottom:1px solid var(--line)}
+.tango-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tango-fig svg{width:100%;height:auto;display:block;overflow:visible}
+.tango .floor{stroke:var(--line);stroke-width:2}
+.tango .limb,.tango .torso,.tango .arm,.tango .shoe{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.tango .limb{stroke-width:11}
+.tango .limb.thin{stroke-width:8}
+.tango .torso{stroke-width:24}
+.tango .torso.thin{stroke-width:16}
+.tango .arm{stroke-width:8}
+.tango .shoe{stroke-width:6}
+.tango .shoe.f{stroke:var(--orange);stroke-width:5}
+.tango circle{fill:var(--ink)}
+.tango .dress{fill:var(--orange)}
+.tango .couple{transform-box:view-box;transform-origin:200px 268px;animation:sway 4s ease-in-out infinite alternate}
+.tango .thigh{transform-box:view-box;transform-origin:230px 160px;animation:thigh 4s ease-in-out infinite}
+.tango .shin{transform-box:view-box;transform-origin:234px 210px;animation:shin 4s ease-in-out infinite}
+.tango .step{opacity:0;animation:step 6.4s linear infinite}
+.tango .step ellipse{fill:var(--ink)}
+.tango .step.f ellipse{fill:var(--orange)}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes thigh{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-38deg)}72%{transform:rotate(-30deg)}86%{transform:rotate(0)}}
+@keyframes shin{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-95deg)}72%{transform:rotate(-70deg)}86%{transform:rotate(0)}}
+@keyframes step{0%{opacity:0}4%{opacity:.9}60%{opacity:.9}75%,100%{opacity:0}}
+@media(max-width:720px){.tango-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tango .couple,.tango .thigh,.tango .shin,.tango .step{animation:none}.tango .step{opacity:.9}}
 /* registration */
 .reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
 .reg-intro{position:sticky;top:90px}
@@ -196,6 +223,51 @@ input::placeholder{color:#7f927f}
    <div><b>Eden Park</b><span>Cunningham Rd, Bengaluru</span></div>
    <div><b>+ After party</b><span>All-night farmhouse milonga</span></div>
    <a class="btn" href="#pricing">See prices</a>
+  </div>
+ </section>
+
+ <section class="band tango">
+  <div class="wrap tango-grid">
+   <div>
+    <h2>22 hours of tango, and more after</h2>
+    <p class="lead">Three nights in the abrazo at Eden Park, then an all-night milonga under the stars.</p>
+    <p class="note">Friday 6 PM – 12 AM · Saturday and Sunday 4 PM – 12 AM · Partilonga till sunrise</p>
+   </div>
+   <div class="tango-fig">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Animated tango couple in a close embrace. The follower flicks her leg in a boleo while a trail of ocho footsteps appears beside them.">
+     <line class="floor" x1="40" y1="270" x2="530" y2="270"/>
+     <g class="couple">
+      <!-- leader -->
+      <g class="leader">
+       <path class="limb" d="M166 158 L158 212 L146 262"/>
+       <path class="shoe" d="M144 265 L162 265"/>
+       <path class="limb" d="M172 158 L188 210 L196 262"/>
+       <path class="shoe" d="M194 265 L212 265"/>
+       <path class="torso" d="M188 84 L168 158"/>
+       <circle cx="185" cy="63" r="13"/>
+       <path class="arm" d="M194 96 L216 120 L232 110"/>
+      </g>
+      <!-- follower -->
+      <g class="follower">
+       <path class="limb thin" d="M224 160 L226 212 L222 262"/>
+       <path class="shoe f" d="M223 265 L207 265 M224 264 L227 270"/>
+       <g class="thigh">
+        <path class="limb thin" d="M230 160 L234 210"/>
+        <g class="shin">
+         <path class="limb thin" d="M234 210 L238 260"/>
+         <path class="shoe f" d="M239 263 L224 263"/>
+        </g>
+       </g>
+       <path class="dress" d="M210 130 L238 130 Q252 170 266 214 Q240 224 212 216 Q214 172 210 130 Z"/>
+       <path class="torso thin" d="M212 82 L222 134"/>
+       <circle cx="216" cy="66" r="12"/>
+       <circle cx="229" cy="59" r="7"/>
+       <path class="arm" d="M212 94 L198 98 L186 88"/>
+      </g>
+     </g>
+     <g class="steps" id="steps"></g>
+    </svg>
+   </div>
   </div>
  </section>
 
@@ -517,6 +589,21 @@ input::placeholder{color:#7f927f}
    tr.cells[0].firstChild.after(tag);
   }
  });
+}
+</script>
+<script>
+{
+ // Ocho footsteps: alternating left/right steps moving along the line of dance.
+ const g = document.getElementById('steps');
+ if (g) {
+  const n = 8, x0 = 310, dx = 30;
+  g.innerHTML = Array.from({length: n}, (_, i) => {
+   const up = i % 2;
+   const x = x0 + i * dx, y = up ? 214 : 250, a = up ? 60 : 120;
+   return `<g class="step${up ? ' f' : ''}" style="animation-delay:${(i * 0.8).toFixed(1)}s" transform="translate(${x} ${y}) rotate(${a})">` +
+    `<ellipse cx="0" cy="-6" rx="5" ry="9"/><ellipse cx="0" cy="9" rx="3.5" ry="4"/></g>`;
+  }).join('');
+ }
 }
 </script>
 <script>
