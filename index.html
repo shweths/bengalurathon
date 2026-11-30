@@ -158,6 +158,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes step{0%{opacity:0}4%{opacity:.9}60%{opacity:.9}75%,100%{opacity:0}}
 @media(max-width:720px){.tango-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.vart .eyes,.vart .bulbs{animation:none}.tango .couple,.tango .thigh,.tango .shin,.tango .step{animation:none}.tango .step{opacity:.9}}
+/* registration step tracker */
+.track{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px 16px 12px}
+.track-art{display:block;width:100%;height:auto}
+.track-label{color:var(--soft);font-size:14px;margin-top:4px}
+.track-label b{color:var(--ink);font-weight:600}
+.tstep{opacity:.16;transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center}
+.tstep.on{opacity:1}
+.tstep .w{fill:#eef2e6}.tstep .o{fill:var(--orange)}
+.celebrate{width:120px;height:130px;display:block;margin-bottom:6px;transform-origin:50% 100%;animation:sway 1.6s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.celebrate{animation:none}.tstep{transition:none}}
 /* registration */
 .reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
 .reg-intro{position:sticky;top:90px}
@@ -528,6 +538,31 @@ input::placeholder{color:#7f927f}
      <div class="sum-total"><span>Total to pay</span><b id="sumTotal">₹0</b></div>
      <small id="sumTier"></small>
     </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+     <symbol id="coupleSym" viewBox="130 44 140 230">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M166 158 L158 212 L146 262 M172 158 L188 210 L196 262" stroke="#eef2e6" stroke-width="11"/>
+       <path d="M144 265 L162 265 M194 265 L212 265" stroke="#eef2e6" stroke-width="6"/>
+       <path d="M188 84 L168 158" stroke="#f39a3d" stroke-width="24"/>
+       <path d="M194 96 L216 120 L232 110" stroke="#f39a3d" stroke-width="8"/>
+       <path d="M224 160 L226 212 L223 256 M230 160 L234 210 L238 254" stroke="#eef2e6" stroke-width="8"/>
+       <path d="M224 256 L208 267 M239 254 L223 265" stroke="#f39a3d" stroke-width="5"/>
+       <path d="M225 257 L226 269 M240 255 L241 267" stroke="#f39a3d" stroke-width="2.5"/>
+       <path d="M212 82 L222 134" stroke="#eef2e6" stroke-width="16"/>
+       <path d="M212 94 L198 98 L186 88" stroke="#eef2e6" stroke-width="8"/>
+      </g>
+      <path d="M210 130 L238 130 Q252 170 266 214 Q240 224 212 216 Q214 172 210 130 Z" fill="#2a6fdb"/>
+      <g fill="#eef2e6"><circle cx="185" cy="63" r="13"/><circle cx="216" cy="66" r="12"/><circle cx="229" cy="59" r="7"/></g>
+     </symbol>
+    </svg>
+    <div class="track" aria-live="polite">
+     <svg class="track-art" viewBox="0 0 320 120" role="img" aria-label="Registration progress: a tango couple with five pairs of footsteps, one for each part of the form.">
+      <use href="#coupleSym" x="0" y="4" width="70" height="112"/>
+      <line x1="4" y1="116" x2="316" y2="116" stroke="#2c4a37" stroke-width="2"/>
+      <g id="trackSteps"></g>
+     </svg>
+     <div class="track-label"><b id="trackCount">0 of 5</b> steps danced</div>
+    </div>
    </div>
 
    <div class="reg-main">
@@ -645,6 +680,7 @@ input::placeholder{color:#7f927f}
    </form>
 
    <div class="done" id="done" hidden tabindex="-1">
+    <svg class="celebrate" viewBox="0 0 120 130" aria-hidden="true"><use href="#coupleSym" x="20" y="4" width="80" height="124"/></svg>
     <h3>You're registered!</h3>
     <p>Thank you, <span id="doneName"></span>. We've emailed you a copy of your registration. We'll check your payment and confirm your pass.</p>
     <div class="bank" id="bank" hidden>
@@ -776,6 +812,32 @@ input::placeholder{color:#7f927f}
  form.addEventListener('input', update);
  form.addEventListener('change', update);
  update();
+
+ // Step tracker: one pair of footsteps per part of the form.
+ const fs = [...form.querySelectorAll('fieldset')];
+ const ts = document.getElementById('trackSteps');
+ const fp = (x, y, a, o) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse class="${o ? 'o' : 'w'}" cx="0" cy="-4" rx="3.6" ry="6.4"/>` +
+  (o ? `<circle class="o" cx="0" cy="8" r="1.5"/>` : `<ellipse class="w" cx="0" cy="6.5" rx="2.6" ry="2.9"/>`) + `</g>`;
+ ts.innerHTML = fs.map((_, i) => {
+  const x = 96 + i * 46, y = i % 2 ? 84 : 102;
+  return `<g class="tstep">${fp(x, y, 90, false)}${fp(x + 22, y, -90, true)}</g>`;
+ }).join('');
+ const done = [
+  () => $('name').value.trim() && EMAIL.test($('email').value.trim()) && MOBILE.test($('mobile').value.trim()) && $('city').value.trim() && val('role'),
+  () => days().length && val('partilonga') && (val('partilonga') === 'No' || (val('needRide') && val('giveRide') && (val('giveRide') === 'No' || num('seats') > 0))),
+  () => val('donate') && val('sponsor') && (val('donate') === 'No' || num('donation') > 0) && (val('sponsor') === 'No' || num('sponsorship') > 0),
+  () => val('canHost') && val('wantsHost') && (val('canHost') === 'No' || num('hostCount') > 0),
+  () => $('file').files.length > 0
+ ];
+ function track() {
+  const marks = [...ts.children];
+  let n = 0;
+  done.forEach((f, i) => { const ok = !!f(); marks[i].classList.toggle('on', ok); if (ok) n++; });
+  $('trackCount').textContent = `${n} of ${done.length}`;
+ }
+ form.addEventListener('input', track);
+ form.addEventListener('change', track);
+ track();
 
  function check() {
   const errs = [];
