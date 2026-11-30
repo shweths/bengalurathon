@@ -71,10 +71,26 @@ nav .btn{padding:9px 18px;font-size:15px}
 .swatch{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
 .note{color:var(--soft);font-size:15px}
 /* venues */
-.venues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.venue{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:28px}
-.venue address{font-style:normal;font-size:19px;margin:12px 0 16px}
-.venue p{color:var(--soft)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.vcard{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.vart{display:block;width:100%;height:220px}
+.vart .sign{font:600 15px Jost,sans-serif;letter-spacing:.3em;fill:#f4e7c9}
+.vart .tag1{font:500 13px Jost,sans-serif;fill:#f4e7c9}
+.vbody{padding:24px clamp(18px,3vw,30px) 28px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1}
+.vbody h3{font-size:clamp(32px,3.6vw,42px)}
+.vbody address{font-style:normal;font-size:18px;margin:8px 0 12px;color:var(--ink)}
+.vchips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.vchips li{border:1px solid #4b6b56;border-radius:999px;padding:5px 12px;font-size:15px;white-space:nowrap}
+.vchips b{font-weight:600;color:var(--orange)}
+.vnotes{margin:20px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+.vnotes li{margin-bottom:8px}
+.vnotes .warn{color:#ffd08a}
+.cc{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin:0 5px 0 2px;vertical-align:0}
+.vart .eyes{animation:blink 5s infinite}
+.vart .bulbs{animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes blink{0%,44%,50%,94%,100%{opacity:1}47%,97%{opacity:0}}
+@keyframes twinkle{from{opacity:.65}to{opacity:1}}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 /* pricing */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -129,18 +145,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .tango .heel{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round}
 .tango circle{fill:var(--ink)}
 .tango .dress{fill:#2a6fdb}
+.tango .leader .torso,.tango .leader .arm{stroke:var(--orange)}
 .tango .couple{transform-box:view-box;transform-origin:200px 268px;animation:sway 4s ease-in-out infinite alternate}
 .tango .thigh{transform-box:view-box;transform-origin:230px 160px;animation:thigh 4s ease-in-out infinite}
 .tango .shin{transform-box:view-box;transform-origin:234px 210px;animation:shin 4s ease-in-out infinite}
 .tango .step{opacity:0;animation:step 6s linear infinite}
 .tango .step ellipse{fill:var(--ink)}
-.tango .step.f ellipse,.tango .step.f circle{fill:var(--orange)}
+.tango .step .fp ellipse,.tango .step .fp circle{fill:var(--orange)}
 @keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 @keyframes thigh{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-38deg)}72%{transform:rotate(-30deg)}86%{transform:rotate(0)}}
 @keyframes shin{0%,50%,100%{transform:rotate(0)}62%{transform:rotate(-95deg)}72%{transform:rotate(-70deg)}86%{transform:rotate(0)}}
 @keyframes step{0%{opacity:0}4%{opacity:.9}60%{opacity:.9}75%,100%{opacity:0}}
 @media(max-width:720px){.tango-grid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.tango .couple,.tango .thigh,.tango .shin,.tango .step{animation:none}.tango .step{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.vart .eyes,.vart .bulbs{animation:none}.tango .couple,.tango .thigh,.tango .shin,.tango .step{animation:none}.tango .step{opacity:.9}}
 /* registration */
 .reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
 .reg-intro{position:sticky;top:90px}
@@ -235,7 +252,7 @@ input::placeholder{color:#7f927f}
     <p class="note">Friday 6 PM – 12 AM · Saturday and Sunday 4 PM – 12 AM · Partilonga till sunrise</p>
    </div>
    <div class="tango-fig">
-    <svg viewBox="0 0 560 300" role="img" aria-label="Animated tango couple in a close embrace. The follower flicks her leg in a boleo while a trail of walking footsteps appears beside them: the leader walking forward, the follower walking backward.">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Animated tango couple in a close embrace. The follower flicks her leg in a boleo while pairs of footsteps appear beside them, the leader's white step and the follower's orange step toe to toe.">
      <line class="floor" x1="40" y1="270" x2="530" y2="270"/>
      <g class="couple">
       <!-- leader -->
@@ -364,20 +381,104 @@ input::placeholder{color:#7f927f}
  <section class="band" id="venue">
   <div class="wrap">
    <h2>Venues</h2>
-   <div class="venues">
-    <div class="venue alt">
-     <div class="when">Marathon · January 22–24</div>
-     <h3>Eden Park Restaurant</h3>
-     <address>21/1, Cunningham Road (1st floor)<br>Bengaluru, India</address>
-     <p>All three marathon nights and the buffet dinners take place here, in central Bengaluru.</p>
-    </div>
-    <div class="venue alt">
-     <div class="when">After party · January 25–26</div>
-     <h3>Farmhouse milonga</h3>
-     <address>A few minutes' walk from Sky Blue Orchids<br>No 25 &amp; 26, Hanumanhalli<br>Kanakapura, Karnataka 562117</address>
-     <p>We'll share the exact Google Maps location after you register, and we'll help organise ride shares.</p>
-     <p>The farmhouse has 2 bedrooms, so a few people can rest on the floor between dances. If you want proper rest, please book a room at Sky Blue Orchids resort.</p>
-    </div>
+   <p class="note">Dance three nights in the city, then head out of town for the all-night Partilonga.</p>
+   <div class="vgrid">
+
+    <article class="vcard">
+     <svg class="vart" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Eden Park at night: a building on a tree-lined road with a glowing first-floor window where a couple dances under string lights.">
+      <defs>
+       <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2230"/><stop offset="1" stop-color="#173a2b"/></linearGradient>
+       <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset="1" stop-color="#f39a3d"/></linearGradient>
+      </defs>
+      <rect width="600" height="260" fill="url(#citySky)"/>
+      <g fill="#183629">
+       <rect x="0" y="120" width="70" height="140"/><rect x="60" y="90" width="60" height="170"/><rect x="430" y="100" width="70" height="160"/><rect x="490" y="70" width="60" height="190"/><rect x="540" y="130" width="60" height="130"/>
+      </g>
+      <g fill="#f39a3d" opacity=".35">
+       <rect x="72" y="104" width="8" height="10"/><rect x="92" y="130" width="8" height="10"/><rect x="72" y="156" width="8" height="10"/><rect x="502" y="86" width="8" height="10"/><rect x="522" y="120" width="8" height="10"/><rect x="444" y="140" width="8" height="10"/>
+      </g>
+      <rect x="170" y="54" width="260" height="206" fill="#21452f"/>
+      <rect x="170" y="54" width="260" height="10" fill="#2c5a3d"/>
+      <text x="300" y="86" text-anchor="middle" class="sign">EDEN PARK</text>
+      <rect x="196" y="100" width="208" height="74" rx="3" fill="url(#glow)"/>
+      <path d="M196 106 Q248 120 300 106 Q352 120 404 106" fill="none" stroke="#5a3a12" stroke-width="1.2"/>
+      <g fill="#fff4d6" class="bulbs"><circle cx="214" cy="110" r="2.6"/><circle cx="236" cy="114" r="2.6"/><circle cx="258" cy="114" r="2.6"/><circle cx="280" cy="110" r="2.6"/><circle cx="320" cy="110" r="2.6"/><circle cx="342" cy="114" r="2.6"/><circle cx="364" cy="114" r="2.6"/><circle cx="386" cy="110" r="2.6"/></g>
+      <g fill="#3a2410" class="win-couple">
+       <circle cx="291" cy="130" r="6"/><circle cx="306" cy="132" r="5.5"/><circle cx="312" cy="129" r="3"/>
+       <path d="M286 137 L298 137 L296 174 L284 174 Z"/><path d="M301 138 L311 138 L318 174 L300 174 Z"/>
+      </g>
+      <text x="410" y="150" class="tag1">1st floor</text>
+      <rect x="196" y="196" width="208" height="64" fill="#183629"/>
+      <rect x="282" y="210" width="36" height="50" fill="#f39a3d" opacity=".55"/>
+      <g fill="#123222">
+       <circle cx="120" cy="200" r="48"/><circle cx="70" cy="215" r="40"/><circle cx="160" cy="220" r="34"/>
+       <circle cx="480" cy="205" r="46"/><circle cx="530" cy="222" r="38"/><circle cx="440" cy="225" r="30"/>
+      </g>
+      <rect x="0" y="246" width="600" height="14" fill="#0c1d14"/>
+     </svg>
+     <div class="vbody">
+      <div class="when">Marathon · Fri 22 – Sun 24 January</div>
+      <h3>Eden Park Restaurant</h3>
+      <address>21/1, Cunningham Road, 1st floor<br>Bengaluru, India</address>
+      <ul class="vchips">
+       <li><b>Fri</b> 6 PM – 12 AM</li><li><b>Sat</b> 4 PM – 12 AM</li><li><b>Sun</b> 4 PM – 12 AM</li>
+      </ul>
+      <a class="btn" href="https://maps.app.goo.gl/GBx6QrvgYN8humqZ6" target="_blank" rel="noopener">Open in Google Maps</a>
+      <ul class="vnotes">
+       <li>Buffet dinner at 7:30 PM every night, included in your pass.</li>
+       <li>Colour codes: <span class="cc" style="--c:var(--orange)"></span>Friday orange, <span class="cc" style="--c:#2a6fdb"></span>Saturday peacock blue, <span class="cc" style="--c:var(--grey)"></span>Sunday grey.</li>
+      </ul>
+     </div>
+    </article>
+
+    <article class="vcard night">
+     <svg class="vart" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the farmhouse at night: a starry sky with a moon, coconut palms, a farmhouse with a warm window, and a pair of leopard eyes glowing in the bushes.">
+      <defs>
+       <linearGradient id="farmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f14"/><stop offset="1" stop-color="#11301f"/></linearGradient>
+      </defs>
+      <rect width="600" height="260" fill="url(#farmSky)"/>
+      <g fill="#f4f1de"><circle cx="335" cy="42" r="1.6" opacity="0.9"/><circle cx="53" cy="22" r="0.8" opacity="0.7"/><circle cx="63" cy="133" r="1" opacity="0.5"/><circle cx="92" cy="115" r="1.6" opacity="0.5"/><circle cx="250" cy="27" r="1.6" opacity="0.5"/><circle cx="583" cy="35" r="1" opacity="0.9"/><circle cx="67" cy="105" r="0.8" opacity="0.5"/><circle cx="51" cy="146" r="1" opacity="0.7"/><circle cx="433" cy="40" r="0.8" opacity="0.9"/><circle cx="319" cy="147" r="1" opacity="0.5"/><circle cx="588" cy="52" r="1.2" opacity="0.5"/><circle cx="564" cy="20" r="0.8" opacity="0.9"/><circle cx="214" cy="131" r="1.6" opacity="0.7"/><circle cx="480" cy="120" r="1.2" opacity="0.7"/><circle cx="258" cy="50" r="1" opacity="0.5"/><circle cx="592" cy="80" r="1.6" opacity="0.7"/><circle cx="463" cy="77" r="0.8" opacity="0.5"/><circle cx="528" cy="111" r="1" opacity="0.7"/><circle cx="159" cy="129" r="1.6" opacity="0.5"/><circle cx="83" cy="146" r="1.2" opacity="0.7"/><circle cx="362" cy="131" r="1.6" opacity="0.5"/><circle cx="99" cy="73" r="1.6" opacity="0.9"/><circle cx="70" cy="19" r="1.2" opacity="0.9"/><circle cx="595" cy="118" r="1.2" opacity="0.9"/><circle cx="399" cy="92" r="0.8" opacity="0.7"/><circle cx="367" cy="47" r="0.8" opacity="0.7"/><circle cx="64" cy="59" r="1.2" opacity="0.5"/><circle cx="257" cy="105" r="1.6" opacity="0.7"/><circle cx="86" cy="46" r="1.6" opacity="0.7"/><circle cx="566" cy="75" r="1" opacity="0.7"/><circle cx="567" cy="75" r="1.6" opacity="0.7"/><circle cx="393" cy="63" r="1" opacity="0.5"/><circle cx="184" cy="42" r="1" opacity="0.9"/><circle cx="242" cy="7" r="1.6" opacity="0.9"/><circle cx="190" cy="71" r="1.2" opacity="0.5"/><circle cx="153" cy="111" r="1.2" opacity="0.9"/><circle cx="583" cy="85" r="1" opacity="0.9"/><circle cx="531" cy="17" r="1.6" opacity="0.9"/><circle cx="576" cy="104" r="1.6" opacity="0.7"/><circle cx="407" cy="30" r="1.6" opacity="0.9"/><circle cx="414" cy="19" r="1" opacity="0.5"/><circle cx="217" cy="116" r="1" opacity="0.5"/><circle cx="352" cy="17" r="0.8" opacity="0.5"/><circle cx="584" cy="42" r="0.8" opacity="0.7"/><circle cx="30" cy="22" r="1" opacity="0.9"/><circle cx="389" cy="42" r="1.2" opacity="0.7"/><circle cx="376" cy="125" r="0.8" opacity="0.5"/><circle cx="503" cy="123" r="1.6" opacity="0.7"/><circle cx="323" cy="25" r="1" opacity="0.5"/><circle cx="354" cy="71" r="1.6" opacity="0.9"/><circle cx="169" cy="136" r="0.8" opacity="0.5"/><circle cx="544" cy="96" r="1" opacity="0.9"/><circle cx="560" cy="10" r="1.2" opacity="0.9"/><circle cx="97" cy="70" r="1.2" opacity="0.5"/><circle cx="368" cy="61" r="1.2" opacity="0.9"/><circle cx="232" cy="53" r="1" opacity="0.7"/><circle cx="236" cy="55" r="1.6" opacity="0.7"/><circle cx="33" cy="11" r="1.2" opacity="0.7"/><circle cx="269" cy="53" r="1.2" opacity="0.7"/><circle cx="361" cy="97" r="0.8" opacity="0.5"/><circle cx="108" cy="62" r="1.6" opacity="0.5"/><circle cx="349" cy="56" r="1.6" opacity="0.9"/><circle cx="5" cy="126" r="1.2" opacity="0.9"/><circle cx="90" cy="34" r="1.6" opacity="0.9"/><circle cx="208" cy="126" r="1" opacity="0.7"/><circle cx="344" cy="26" r="1.6" opacity="0.7"/><circle cx="415" cy="25" r="1" opacity="0.5"/><circle cx="134" cy="11" r="1" opacity="0.9"/><circle cx="480" cy="41" r="1.6" opacity="0.9"/><circle cx="362" cy="43" r="1" opacity="0.5"/></g>
+      <circle cx="510" cy="58" r="26" fill="#f4f1de"/>
+      <circle cx="502" cy="52" r="4" fill="#dedac2"/><circle cx="518" cy="68" r="3" fill="#dedac2"/>
+      <path d="M0 200 Q120 150 240 186 T480 170 T600 182 V260 H0 Z" fill="#12301f"/>
+      <path d="M0 222 Q150 196 300 214 T600 206 V260 H0 Z" fill="#0f2819"/>
+      <g fill="none" stroke="#1f4a31" stroke-width="7" stroke-linecap="round">
+       <path d="M96 236 Q92 170 112 112"/><path d="M470 236 Q478 180 456 128"/><path d="M528 238 Q522 196 540 156"/>
+      </g>
+      <g fill="#1f4a31">
+       <path d="M112 112 Q80 96 52 112 Q84 104 112 116 Z"/><path d="M112 112 Q138 88 170 98 Q140 100 114 118 Z"/><path d="M112 112 Q96 80 104 60 Q108 88 116 112 Z"/><path d="M112 112 Q150 112 164 140 Q140 120 112 116 Z"/><path d="M112 112 Q76 122 66 150 Q86 126 112 116 Z"/>
+       <path d="M456 128 Q426 112 400 126 Q430 120 456 132 Z"/><path d="M456 128 Q482 104 514 114 Q484 116 458 134 Z"/><path d="M456 128 Q444 98 452 78 Q456 104 460 128 Z"/><path d="M456 128 Q494 130 504 156 Q482 136 456 132 Z"/>
+       <path d="M540 156 Q516 144 496 156 Q520 150 540 160 Z"/><path d="M540 156 Q560 136 586 146 Q562 146 542 162 Z"/><path d="M540 156 Q534 132 540 116 Q544 138 544 156 Z"/>
+      </g>
+      <path d="M232 168 L300 124 L368 168 Z" fill="#2a1d14"/>
+      <rect x="244" y="166" width="112" height="70" fill="#3b2a1d"/>
+      <rect x="262" y="184" width="30" height="24" fill="#f7c26b" class="farm-win"/>
+      <rect x="310" y="190" width="24" height="46" fill="#f39a3d" opacity=".8"/>
+      <path d="M244 160 Q300 176 356 160" fill="none" stroke="#5a4630" stroke-width="1"/>
+      <g fill="#f7c26b" class="bulbs"><circle cx="256" cy="164" r="2.2"/><circle cx="278" cy="168" r="2.2"/><circle cx="300" cy="169" r="2.2"/><circle cx="322" cy="168" r="2.2"/><circle cx="344" cy="164" r="2.2"/></g>
+      <g fill="#0b2417">
+       <circle cx="170" cy="240" r="30"/><circle cx="200" cy="246" r="24"/><circle cx="140" cy="248" r="22"/>
+       <circle cx="420" cy="244" r="26"/><circle cx="446" cy="250" r="20"/>
+      </g>
+      <g class="eyes" fill="#d9f26b"><ellipse cx="164" cy="236" rx="4" ry="2.6"/><ellipse cx="178" cy="236" rx="4" ry="2.6"/></g>
+      <rect x="0" y="252" width="600" height="8" fill="#0c1d14"/>
+     </svg>
+     <div class="vbody">
+      <div class="when">Partilonga · Mon 25 – Tue 26 January</div>
+      <h3>The farmhouse</h3>
+      <address>A few minutes' walk from Sky Blue Orchids<br>No 25 &amp; 26, Hanumanhalli, Kanakapura, Karnataka 562117</address>
+      <ul class="vchips">
+       <li><b>Mon</b> 8 PM – <b>Tue</b> 10 AM</li><li>Potluck</li><li>DJs Kunal &amp; Rajesh</li>
+      </ul>
+      <a class="btn" href="https://maps.app.goo.gl/8dbGYC5DSUXVNgrH7" target="_blank" rel="noopener">Open in Google Maps</a>
+      <ul class="vnotes">
+       <li>On the outskirts of Bengaluru, near Kanakapura. We'll help organise ride shares, so tick "I need a ride" when you register.</li>
+       <li>The farmhouse has 2 bedrooms, and a few people can rest on the floor between dances. For proper sleep, book a room at Sky Blue Orchids resort.</li>
+       <li class="warn">Leopards live in the area. Please don't wander outside the farmhouse late at night.</li>
+      </ul>
+     </div>
+    </article>
+
    </div>
   </div>
  </section>
@@ -594,18 +695,17 @@ input::placeholder{color:#7f927f}
 </script>
 <script>
 {
- // Walking steps along the line of dance: 2 leader steps (white, toes forward),
- // then 2 follower steps (orange, walking backward so toes point back), and so on.
+ // Footsteps in pairs along the line of dance: each pair is a leader step (white,
+ // toes forward) and a follower step (orange heel, toes back) toe-to-toe,
+ // alternating left foot / right foot.
  const g = document.getElementById('steps');
  if (g) {
-  const n = 10, x0 = 300, dx = 23;
-  g.innerHTML = Array.from({length: n}, (_, i) => {
-   const follower = Math.floor(i / 2) % 2 === 1;
-   const x = x0 + i * dx, y = i % 2 ? 222 : 240;
-   const a = follower ? -90 : 90;
-   return `<g class="step${follower ? ' f' : ''}" style="animation-delay:${(i * 0.6).toFixed(1)}s" transform="translate(${x} ${y}) rotate(${a})">` +
-    `<ellipse cx="0" cy="-5" rx="4.5" ry="8"/>` +
-    (follower ? `<circle cx="0" cy="10" r="1.8"/>` : `<ellipse cx="0" cy="8" rx="3.2" ry="3.6"/>`) + `</g>`;
+  const pairs = 5, x0 = 300, dx = 46;
+  const foot = (x, y, a, f) => `<g transform="translate(${x} ${y}) rotate(${a})"${f ? ' class="fp"' : ''}>` +
+   `<ellipse cx="0" cy="-5" rx="4.5" ry="8"/>` + (f ? `<circle cx="0" cy="10" r="1.8"/>` : `<ellipse cx="0" cy="8" rx="3.2" ry="3.6"/>`) + `</g>`;
+  g.innerHTML = Array.from({length: pairs}, (_, i) => {
+   const x = x0 + i * dx, y = i % 2 ? 220 : 244;
+   return `<g class="step" style="animation-delay:${(i * 1.1).toFixed(1)}s">` + foot(x, y, 90, false) + foot(x + 30, y, -90, true) + `</g>`;
   }).join('');
  }
 }
