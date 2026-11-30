@@ -388,7 +388,7 @@ input::placeholder{color:#7f927f}
       <ul class="slots">
        <li><time>8 PM – 10 AM</time><span>DJs Kunal &amp; Rajesh</span></li>
       </ul>
-      <p>Get ready for a magical night of dancing on the outskirts of Bengaluru, surrounded by nature and music. Dance under the stars and keep the magic alive until sunrise and beyond. It's a <strong>potluck party</strong>, so bring something to share.</p>
+      <p>Get ready for a magical night of dancing on the outskirts of Bengaluru, surrounded by nature and music. Dance under the stars and keep the magic alive until sunrise and beyond. It's a <strong>potluck party</strong>: bring something to share, or opt in for catering when you register.</p>
       <p class="note"><strong>Please note:</strong> you're unlikely to meet Saya, but leopards do live in the area, so don't wander outside the farmhouse late at night.</p>
      </div>
     </article>
@@ -486,7 +486,7 @@ input::placeholder{color:#7f927f}
       <h3>The farmhouse</h3>
       <address>A few minutes' walk from Sky Blue Orchids<br>No 25 &amp; 26, Hanumanhalli, Kanakapura, Karnataka 562117</address>
       <ul class="vchips">
-       <li><b>Mon</b> 8 PM – <b>Tue</b> 10 AM</li><li>Potluck</li><li>DJs Kunal &amp; Rajesh</li>
+       <li><b>Mon</b> 8 PM – <b>Tue</b> 10 AM</li><li>Potluck or catering</li><li>DJs Kunal &amp; Rajesh</li>
       </ul>
       <a class="btn" href="https://maps.app.goo.gl/8dbGYC5DSUXVNgrH7" target="_blank" rel="noopener">Open in Google Maps</a>
       <ul class="vnotes">
@@ -625,6 +625,11 @@ input::placeholder{color:#7f927f}
        </div>
       </div>
       <label class="f narrow" data-show="giveRide=Yes" hidden><span>How many can tag along?</span><input id="seats" name="seats" type="number" min="1" max="8" step="1" inputmode="numeric"></label>
+      <div class="f"><span>Food at the farmhouse <i>*</i></span>
+       <div class="chips"><label><input type="radio" name="food" value="Potluck">I'll bring food to share (potluck)</label><label><input type="radio" name="food" value="Catering">I'd like to opt in for catering</label></div>
+       <em>We'll confirm catering details with everyone who opts in.</em>
+      </div>
+      <label class="f" data-show="food=Potluck" hidden><span>What will you bring? (optional)</span><input id="foodNote" name="foodNote" placeholder="e.g. veg biryani for 6, a dessert, fruit"></label>
      </div>
     </fieldset>
 
@@ -848,7 +853,7 @@ input::placeholder{color:#7f927f}
  }).join('');
  const done = [
   () => $('name').value.trim() && EMAIL.test($('email').value.trim()) && MOBILE.test($('mobile').value.trim()) && $('city').value.trim() && val('role'),
-  () => days().length && val('partilonga') && (val('partilonga') === 'No' || (val('needRide') && val('giveRide') && (val('giveRide') === 'No' || num('seats') > 0))),
+  () => days().length && val('partilonga') && (val('partilonga') === 'No' || (val('needRide') && val('giveRide') && val('food') && (val('giveRide') === 'No' || num('seats') > 0))),
   () => val('donate') && val('sponsor') && (val('donate') === 'No' || num('donation') > 0) && (val('sponsor') === 'No' || num('sponsorship') > 0),
   () => val('canHost') && val('wantsHost') && (val('canHost') === 'No' || num('hostCount') > 0),
   () => $('file').files.length > 0
@@ -875,6 +880,7 @@ input::placeholder{color:#7f927f}
   need(val('role'), 'Please choose Leader, Follower or Both.', chips('role'));
   need(days().length, 'Please choose at least one day.', chips('days'));
   need(val('partilonga'), 'Please tell us if you are coming to the Partilonga.', chips('partilonga'));
+  if (val('partilonga') === 'Yes') need(val('food'), 'Please tell us if you will bring food or opt in for catering at the farmhouse.', chips('food'));
   if (val('donate') === 'Yes') need(num('donation') > 0, 'Please enter your donation amount.', $('donation'));
   if (val('sponsor') === 'Yes') need(num('sponsorship') > 0, 'Please enter your sponsorship amount.', $('sponsorship'));
   const f = $('file').files[0];
@@ -918,7 +924,7 @@ input::placeholder{color:#7f927f}
     name: $('name').value.trim(), email: $('email').value.trim(), mobile: $('mobile').value.trim(),
     city: $('city').value.trim(), role: val('role'), residency: val('residency'),
     days: days().join(', '), pass: `${c.n}-day pass`, passPrice: c.pass,
-    partilonga: val('partilonga'), needRide: val('needRide'), giveRide: val('giveRide'), seats: $('seats').value,
+    partilonga: val('partilonga'), needRide: val('needRide'), giveRide: val('giveRide'), seats: $('seats').value, food: val('food'), foodNote: $('foodNote').value.trim(),
     donate: val('donate'), donation: c.donation, sponsor: val('sponsor'), sponsorship: c.sponsorship,
     canHost: val('canHost'), hostCount: $('hostCount').value, wantsHost: val('wantsHost'),
     total: c.total, paymentRef: $('paymentRef').value.trim(), comments: $('comments').value.trim(),
