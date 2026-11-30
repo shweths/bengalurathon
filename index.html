@@ -131,11 +131,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  table{font-size:14px}th,td{padding:10px 6px}
 }
 /* saree highlight */
-.saree{background:var(--orange);color:#1a0f02;padding-block:clamp(28px,4vw,48px)}
-.saree-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 48px;align-items:end}
-.saree h2{font-size:clamp(32px,4.4vw,54px);margin:0;color:#1a0f02}
-.saree p{margin:0;font-size:18px;font-weight:500;color:#2a1704}
-@media(max-width:820px){.saree-in{grid-template-columns:minmax(0,1fr)}}
+.saree{background:var(--bg2);border-block:1px solid var(--line);padding-block:clamp(24px,3vw,40px)}
+.saree-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.saree-art{width:clamp(96px,12vw,140px);height:auto;display:block;overflow:visible}
+.saree h2{font-size:clamp(26px,3.2vw,40px);margin:0 0 .3em}
+.saree p{margin:0;color:var(--soft)}
+.saree .sc{transform-box:view-box;transform-origin:200px 266px;animation:sway 5s ease-in-out infinite alternate}
+.saree .pallu{transform-box:view-box;transform-origin:220px 92px;animation:pallu 3s ease-in-out infinite alternate}
+@keyframes pallu{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.saree .sc,.saree .pallu{animation:none}}
 /* tango animation */
 .tango{border-bottom:1px solid var(--line)}
 .tango-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -265,8 +269,29 @@ input::placeholder{color:#7f927f}
 
  <section class="band saree">
   <div class="wrap saree-in">
-   <h2>The only tango marathon in the world danced in saree &amp; kurta</h2>
-   <p>Friday 22 January is tiger night. Dress code: saree &amp; kurta. Colour code: orange.</p>
+   <svg class="saree-art" viewBox="128 40 150 236" role="img" aria-label="A tango couple in close embrace, the leader in a white kurta and the follower in an orange saree with a gold border.">
+    <g class="sc">
+     <path d="M162 202 L146 262 M180 202 L196 262" fill="none" stroke="#eef2e6" stroke-width="10" stroke-linecap="round"/>
+     <path d="M144 265 L162 265 M194 265 L212 265" fill="none" stroke="#c98b3b" stroke-width="6" stroke-linecap="round"/>
+     <path d="M178 79 L199 90 L187 156 Q194 182 199 207 L152 207 Q158 180 164 154 Z" fill="#eef2e6"/>
+     <path d="M190 93 L183 128" stroke="#e8893a" stroke-width="2"/>
+     <path d="M194 96 L216 120 L232 110" fill="none" stroke="#eef2e6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="185" cy="63" r="13" fill="#eef2e6"/>
+     <path d="M218 264 L208 269 M241 264 L231 269" stroke="#f7c26b" stroke-width="4" stroke-linecap="round"/>
+     <path d="M212 132 L238 132 Q246 196 255 262 L205 262 Q210 196 212 132 Z" fill="#e8893a"/>
+     <path d="M226 196 L223 262 M233 196 L236 262" stroke="#c96f25" stroke-width="1.6"/>
+     <path d="M205 257 Q230 261 255 257" fill="none" stroke="#f7c26b" stroke-width="5"/>
+     <path d="M212 82 L222 134" stroke="#eef2e6" stroke-width="16" stroke-linecap="round"/>
+     <g class="pallu"><path d="M206 92 Q222 84 231 96 Q250 130 264 178 Q252 184 241 178 Q232 140 214 112 Z" fill="#e8893a"/><path d="M231 96 Q250 130 264 178" fill="none" stroke="#f7c26b" stroke-width="3"/></g>
+     <path d="M212 94 L198 98 L186 88" fill="none" stroke="#eef2e6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="216" cy="66" r="12" fill="#eef2e6"/><circle cx="229" cy="59" r="7" fill="#eef2e6"/>
+     <g fill="#f7f3e3"><circle cx="234" cy="54" r="1.8"/><circle cx="236" cy="59" r="1.8"/><circle cx="234" cy="64" r="1.8"/></g>
+    </g>
+   </svg>
+   <div>
+    <h2>The only tango marathon in the world danced in saree &amp; kurta</h2>
+    <p>Friday 22 January is tiger night. Dress code: saree &amp; kurta. Colour code: orange.</p>
+   </div>
   </div>
  </section>
 
