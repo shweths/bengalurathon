@@ -723,7 +723,7 @@ input::placeholder{color:#7f927f}
 <script>
 {
  // Highlight the ticket rows that are on sale today.
- const today = new Date().toISOString().slice(0, 10);
+ const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'}); // YYYY-MM-DD in India time
  document.querySelectorAll('tr[data-from]').forEach(tr => {
   if (today >= tr.dataset.from && today <= tr.dataset.to) {
    tr.classList.add('now');
@@ -777,7 +777,7 @@ input::placeholder{color:#7f927f}
  const rupees = n => '₹' + n.toLocaleString('en-IN');
 
  function tier() {
-  const t = new Date().toISOString().slice(0, 10);
+  const t = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'}); // YYYY-MM-DD in India time
   if (val('residency') === 'Abroad') return t <= '2027-01-15' ? 'intlEarly' : 'intlFinal';
   if (t <= '2027-01-01') return 'early';
   return t <= '2027-01-15' ? 'second' : 'final';
