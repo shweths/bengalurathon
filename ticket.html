@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your entry pass · Bengalurathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1d14;--bg2:#12291c;--line:#2c4a37;--ink:#eef2e6;--soft:#b9c7b4;--orange:#f39a3d;--green:#3ecf7a;--red:#ff6b5b;--amber:#ffc35a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:30px}
+.muted{color:var(--soft);font-size:15px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+label{display:block;font-weight:500;margin-bottom:12px}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid #4b6b56;border-radius:8px;padding:12px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:14px 20px;cursor:pointer;min-height:50px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--orange);color:#1a0f02;width:100%;font-size:19px}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #4b6b56}
+.link{background:none;color:var(--soft);text-decoration:underline;padding:0;min-height:0;font-weight:400;font-size:15px}
+</style>
+</head>
+<body>
+<style>
+.pass{background:#fff;color:#14241a;border-radius:16px;padding:22px;text-align:center}
+.pass h1{font-size:34px;color:#14241a}
+.pass svg{width:min(78vw,320px);height:auto;display:block;margin:14px auto}
+.code{font-weight:600;letter-spacing:.08em}
+</style>
+<main>
+ <div class="pass" id="pass">
+  <h1>Bengalurathon 2027</h1>
+  <p style="margin:6px 0 0">Your entry pass. Show this QR code at the door each day you dance.</p>
+  <div id="qr"></div>
+  <div class="code" id="code"></div>
+ </div>
+ <p class="muted" style="text-align:center;margin-top:16px">Tip: take a screenshot so you have it offline. Turn your screen brightness up at the door.</p>
+ <p class="muted" style="text-align:center"><a href="./" style="color:var(--orange)">Bengalurathon website</a></p>
+</main>
+<script>
+// ---------- QR code encoder (byte mode, error correction level M, versions 1–10) ----------
+// Returns a square array of rows; true = dark module. Self-contained so no outside QR service is used.
+function qrMatrix(text) {
+  const ECC_PER_BLOCK = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+  const NUM_BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const bytes = [];
+  const utf8 = unescape(encodeURIComponent(text));
+  for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+
+  const rawModules = v => {
+    let r = (16 * v + 128) * v + 64;
+    if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+    return r;
+  };
+  const dataCap = v => Math.floor(rawModules(v) / 8) - ECC_PER_BLOCK[v] * NUM_BLOCKS[v];
+
+  let ver = 1;
+  while (ver <= 10 && 4 + (ver < 10 ? 8 : 16) + bytes.length * 8 > dataCap(ver) * 8) ver++;
+  if (ver > 10) throw new Error('QR text too long');
+  const size = ver * 4 + 17;
+
+  // data bits
+  const bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+  const capBits = dataCap(ver) * 8;
+  put(0, Math.min(4, capBits - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  for (let pad = 0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+
+  // Reed–Solomon error correction over GF(256)
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; };
+  const eccLen = ECC_PER_BLOCK[ver], nBlocks = NUM_BLOCKS[ver];
+  const div = new Array(eccLen).fill(0); div[eccLen - 1] = 1;
+  for (let i = 0, root = 1; i < eccLen; i++) {
+    for (let j = 0; j < eccLen; j++) { div[j] = mul(div[j], root); if (j + 1 < eccLen) div[j] ^= div[j + 1]; }
+    root = mul(root, 2);
+  }
+  const rem = dat => {
+    const r = new Array(eccLen).fill(0);
+    dat.forEach(b => { const f = b ^ r.shift(); r.push(0); for (let i = 0; i < eccLen; i++) r[i] ^= mul(div[i], f); });
+    return r;
+  };
+  const rawCw = Math.floor(rawModules(ver) / 8);
+  const nShort = nBlocks - rawCw % nBlocks, shortLen = Math.floor(rawCw / nBlocks);
+  const blocks = [];
+  for (let i = 0, k = 0; i < nBlocks; i++) {
+    const dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1));
+    k += dat.length;
+    const ecc = rem(dat);
+    if (i < nShort) dat.push(0);
+    blocks.push(dat.concat(ecc));
+  }
+  const all = [];
+  for (let i = 0; i < blocks[0].length; i++)
+    for (let j = 0; j < blocks.length; j++)
+      if (i !== shortLen - eccLen || j >= nShort) all.push(blocks[j][i]);
+
+  // function patterns
+  const m = [], fn = [];
+  for (let y = 0; y < size; y++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+  const set = (x, y, dark) => { m[y][x] = dark; fn[y][x] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+      if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4);
+    }
+  });
+  if (ver > 1) {
+    const n = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2, pos = [6];
+    for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+    pos.forEach((px, i) => pos.forEach((py, j) => {
+      if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(px + dx, py + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+  }
+  const drawFormat = mask => {
+    const d = (0 << 3) | mask; // level M = 0
+    let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+    set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+    set(8, size - 8, true);
+  };
+  drawFormat(0);
+  if (ver >= 7) {
+    let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bit); set(c, a, bit); }
+  }
+
+  // place data
+  for (let right = size - 1, i = 0; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+      if (!fn[y][x] && i < all.length * 8) { m[y][x] = ((all[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+    }
+  }
+
+  // masks: pick the one with the lowest penalty
+  const flip = (mask, x, y) => [
+    (x + y) % 2 === 0, y % 2 === 0, x % 3 === 0, (x + y) % 3 === 0,
+    (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, x * y % 2 + x * y % 3 === 0,
+    (x * y % 2 + x * y % 3) % 2 === 0, ((x + y) % 2 + x * y % 3) % 2 === 0][mask];
+  const applyMask = mask => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && flip(mask, x, y)) m[y][x] = !m[y][x]; };
+  const penalty = () => {
+    let p = 0, dark = 0;
+    for (let y = 0; y < size; y++) {
+      let rx = 1, ry = 1;
+      for (let x = 0; x < size; x++) {
+        if (m[y][x]) dark++;
+        if (x > 0) { if (m[y][x] === m[y][x - 1]) { rx++; if (rx === 5) p += 3; else if (rx > 5) p++; } else rx = 1; }
+        if (x > 0) { if (m[x][y] === m[x - 1][y]) { ry++; if (ry === 5) p += 3; else if (ry > 5) p++; } else ry = 1; }
+        if (x > 0 && y > 0 && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x] && m[y][x] === m[y - 1][x - 1]) p += 3;
+      }
+    }
+    return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+  };
+  let best = 0, bestP = Infinity;
+  for (let mask = 0; mask < 8; mask++) {
+    applyMask(mask); drawFormat(mask);
+    const p = penalty(); if (p < bestP) { bestP = p; best = mask; }
+    applyMask(mask);
+  }
+  applyMask(best); drawFormat(best);
+  return m;
+}
+
+{
+ const t = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-z0-9]/gi, '');
+ if (!t) {
+  document.getElementById('pass').replaceChildren(Object.assign(document.createElement('p'), {textContent: 'This link is missing its pass code. Please open the link from your registration email again.'}));
+ } else {
+  const m = qrMatrix(new URL('checkin.html?t=' + t, location.href).href), n = m.length, q = 4;
+  let d = '';
+  m.forEach((row, y) => row.forEach((on, x) => { if (on) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z'; }));
+  document.getElementById('qr').innerHTML = '<svg viewBox="0 0 ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges" role="img" aria-label="Entry pass QR code"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  document.getElementById('code').textContent = 'Pass ' + t.slice(0, 4).toUpperCase() + ' ' + t.slice(4, 8).toUpperCase();
+ }
+}
+</script>
+</body>
+</html>

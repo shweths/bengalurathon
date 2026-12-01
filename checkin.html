@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Check-in · Bengalurathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1d14;--bg2:#12291c;--line:#2c4a37;--ink:#eef2e6;--soft:#b9c7b4;--orange:#f39a3d;--green:#3ecf7a;--red:#ff6b5b;--amber:#ffc35a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:30px}
+.muted{color:var(--soft);font-size:15px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+label{display:block;font-weight:500;margin-bottom:12px}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid #4b6b56;border-radius:8px;padding:12px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:14px 20px;cursor:pointer;min-height:50px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--orange);color:#1a0f02;width:100%;font-size:19px}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #4b6b56}
+.link{background:none;color:var(--soft);text-decoration:underline;padding:0;min-height:0;font-weight:400;font-size:15px}
+</style>
+</head>
+<body>
+<style>
+.name{font-size:40px;margin:2px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:1px solid #4b6b56;border-radius:999px;padding:4px 12px;font-size:15px}
+.chip.today{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 18%,transparent)}
+.chip.done{border-color:var(--green)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.badge{font-weight:600;border-radius:999px;padding:6px 14px;font-size:16px;white-space:nowrap}
+.paid{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
+.unpaid{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.big{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--orange)}
+.band{border-radius:10px;padding:14px 16px;font-weight:600;font-size:18px;margin:12px 0}
+.band.wrist{background:var(--orange);color:#1a0f02}
+.band.ok{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green);font-size:22px}
+.band.warn{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.band.bad{background:color-mix(in srgb,var(--red) 20%,transparent);color:var(--red)}
+.note{font-size:14px;color:var(--soft);font-weight:400;margin-top:4px}
+.result{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;color:var(--ink);font-weight:500;min-height:0}
+.result small{display:block;color:var(--soft);font-weight:400}
+.msg{min-height:1.5em}
+.give{margin:6px 0 0;padding-left:22px;font-size:20px}
+.band.ok .give{font-size:20px}
+</style>
+<main>
+ <div class="top"><h1>Bengalurathon check-in</h1><span class="muted" id="who"></span></div>
+
+ <section class="card" id="signin" hidden>
+  <h2 style="font-size:28px;margin-bottom:6px">Volunteer sign-in</h2>
+  <p class="muted" style="margin-top:0">Use the email the organizers added to the volunteer list and the volunteer PIN. You only need to do this once on this phone.</p>
+  <form id="signinForm">
+   <label>Email<input id="vol" type="email" autocomplete="email" required></label>
+   <label>Volunteer PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label>
+   <button class="primary" type="submit">Sign in</button>
+  </form>
+  <p class="msg" id="signinMsg"></p>
+ </section>
+
+ <div id="app" hidden>
+  <p class="band warn" id="dayNote" hidden></p>
+  <section class="card" id="dancerCard" hidden></section>
+  <section class="card" id="searchCard">
+   <h2 style="font-size:26px;margin-bottom:4px">Find a dancer</h2>
+   <p class="muted" style="margin-top:0">Scan their QR code with your phone camera, or search by name or mobile number.</p>
+   <form id="searchForm"><label>Name or mobile<input id="q" autocomplete="off"></label><button class="ghost" type="submit" style="width:100%">Search</button></form>
+   <div id="results"></div>
+  </section>
+  <p class="muted"><button class="link" id="signout" type="button">Sign out</button></p>
+ </div>
+</main>
+<script>
+{
+ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxaj1TeOBcrn60vb4gpNAEt9lBr44_1eZBz04Qq62pZCdVWmEC0Be3hUxsIxKSkHdOYg/exec';
+ const $ = id => document.getElementById(id);
+ const inr = n => '\u20b9' + Number(n || 0).toLocaleString('en-IN');
+ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+ let creds = null, ctx = {};
+ try { creds = JSON.parse(localStorage.getItem('bt_vol') || 'null'); } catch (_) {}
+
+ async function call(action, extra) {
+  const r = await fetch(SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action}, creds, extra))});
+  const out = await r.json();
+  if (!out.ok) throw new Error(out.error || 'Something went wrong');
+  return out;
+ }
+
+ function showSignin(msg) {
+  $('signin').hidden = false; $('app').hidden = true; $('who').textContent = '';
+  $('signinMsg').textContent = msg || '';
+ }
+
+ async function start() {
+  if (!creds) return showSignin();
+  try {
+   ctx = await call('hello');
+  } catch (e) { return showSignin(e.message); }
+  $('signin').hidden = true; $('app').hidden = false;
+  $('who').textContent = ctx.vol;
+  $('dayNote').hidden = !!ctx.todayLabel && !ctx.test;
+  $('dayNote').textContent = ctx.test ? 'Rehearsal mode: acting as if today is ' + ctx.todayLabel + '.' :
+   'Today is not a marathon day. You can look up dancers and record payments; check-in opens on 22 January.';
+  if (ctx.test) $('dayNote').hidden = false;
+  const t = new URLSearchParams(location.search).get('t');
+  if (t) lookup(t);
+ }
+
+ async function lookup(ticket) {
+  const card = $('dancerCard'); card.hidden = false; card.replaceChildren(el('p', 'muted', 'Loading\u2026'));
+  try { render((await call('lookup', {ticket})).dancer); }
+  catch (e) { card.replaceChildren(el('p', 'band bad', e.message)); }
+  card.scrollIntoView({behavior: 'smooth', block: 'start'});
+ }
+
+ function render(d, flash, fresh) {
+  const card = $('dancerCard'); card.hidden = false; card.replaceChildren();
+  const today = ctx.todayLabel;
+  const regToday = today && d.days.includes(today);
+  const inToday = today ? d.checkins[today] : '';
+
+  if (flash) card.append(flash);
+  card.append(el('div', 'muted', d.pass + ' \u00b7 ' + d.residency));
+  card.append(el('h2', 'name', d.name));
+  card.append(el('div', 'muted', [d.role, d.city, d.mobile].filter(Boolean).join(' \u00b7 ')));
+
+  const chips = el('div', 'chips');
+  d.days.split(',').map(s => s.trim()).filter(Boolean).forEach(day => {
+   const c = el('span', 'chip' + (day === today ? ' today' : '') + (d.checkins[day] ? ' done' : ''), day + (d.checkins[day] ? ' \u2713' : ''));
+   chips.append(c);
+  });
+  card.append(chips);
+  if (today && !regToday) card.append(el('p', 'band bad', 'Not registered for today (' + today + ').'));
+
+  // payment
+  const pay = el('div', 'row');
+  if (d.paid) {
+   pay.append(el('span', 'badge paid', 'Paid'), el('span', 'muted', inr(d.total)));
+   if (d.paymentNote) pay.append(el('div', 'note', d.paymentNote));
+  } else {
+   const left = el('div'); left.append(el('span', 'badge unpaid', 'Not paid'), el('div', 'note', 'Collect the payment before letting them in.'));
+   pay.append(left, el('span', 'big', inr(d.total)));
+   const btns = el('div', 'payrow');
+   ['Cash', 'UPI'].forEach(method => {
+    const b = el('button', 'ghost', 'Received ' + method);
+    b.type = 'button';
+    b.onclick = () => act(b, 'pay', {ticket: d.ticket, method});
+    btns.append(b);
+   });
+   pay.append(btns);
+  }
+  card.append(pay);
+
+  // what to hand over today
+  if (today && regToday && !inToday) {
+   const give = ['Food coupon for ' + today];
+   if (d.threeDay && !d.wristband) give.push('Wristband (3-day pass)');
+   const g = el('div', 'band wrist'); g.append(el('div', '', 'Give at check-in:'));
+   const ul = el('ul', 'give'); give.forEach(t => ul.append(el('li', '', t))); g.append(ul);
+   card.append(g);
+  }
+  if (d.threeDay && d.wristband && !fresh) card.append(el('p', 'band warn', 'Wristband already given (' + d.wristband.replace(/^Given /, '') + ')'));
+
+  // check-in
+  if (inToday && fresh) card.append(el('p', 'muted', 'Checked in ' + inToday));
+  else if (inToday) { card.append(el('p', 'band ok', '\u2713 Already checked in for ' + today + ' \u00b7 ' + inToday)); card.append(el('p', 'band warn', 'Food coupon for ' + today + ' was already given at check-in.')); }
+  else {
+   const b = el('button', 'primary', today ? 'Check in for ' + today : 'Check-in opens on 22 January');
+   b.type = 'button';
+   b.disabled = !(today && regToday && d.paid);
+   b.onclick = () => act(b, 'checkin', {ticket: d.ticket});
+   card.append(b);
+   if (today && regToday && !d.paid) card.append(el('div', 'note', 'Mark the payment first, then check in.'));
+  }
+  const next = el('button', 'link', 'Next dancer'); next.type = 'button'; next.style.marginTop = '14px';
+  next.onclick = () => { history.replaceState(null, '', location.pathname); card.hidden = true; $('q').value = ''; $('results').replaceChildren(); $('q').focus(); };
+  card.append(next);
+ }
+
+ async function act(btn, action, extra) {
+  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Saving\u2026';
+  try {
+   const out = await call(action, extra);
+   let flash = null;
+   if (out.checkedIn) {
+    flash = el('div', 'band ok', '\u2713 Checked in! Now give:');
+    const ul = el('ul', 'give'); ul.append(el('li', '', 'Food coupon for ' + ctx.todayLabel));
+    if (out.wristbandNow) ul.append(el('li', '', 'Wristband (3-day pass)'));
+    flash.append(ul);
+    if (navigator.vibrate) navigator.vibrate(120);
+   }
+   else if (out.message) flash = el('p', 'band ' + (/already/i.test(out.message) ? 'warn' : 'ok'), out.message);
+   render(out.dancer, flash, !!out.checkedIn);
+  } catch (e) {
+   btn.disabled = false; btn.textContent = label;
+   $('dancerCard').prepend(el('p', 'band bad', e.message));
+  }
+ }
+
+ $('signinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  creds = {vol: $('vol').value.trim().toLowerCase(), pin: $('pin').value.trim()};
+  $('signinMsg').textContent = 'Checking\u2026';
+  try { await call('hello'); try { localStorage.setItem('bt_vol', JSON.stringify(creds)); } catch (_) {} start(); }
+  catch (err) { creds = null; $('signinMsg').textContent = err.message; }
+ });
+
+ $('searchForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const box = $('results'); box.replaceChildren(el('p', 'muted', 'Searching\u2026'));
+  try {
+   const out = await call('search', {q: $('q').value});
+   box.replaceChildren();
+   if (!out.results.length) box.append(el('p', 'muted', 'No dancers found.'));
+   out.results.forEach(d => {
+    const b = el('button', 'result', d.name); b.type = 'button';
+    b.append(el('small', '', d.days + ' \u00b7 ' + (d.paid ? 'Paid' : 'Not paid') + ' \u00b7 ' + d.mobile));
+    b.onclick = () => lookup(d.ticket);
+    box.append(b);
+   });
+  } catch (err) { box.replaceChildren(el('p', 'band bad', err.message)); }
+ });
+
+ $('signout').addEventListener('click', () => { try { localStorage.removeItem('bt_vol'); } catch (_) {} creds = null; showSignin(); });
+
+ start();
+}
+</script>
+</body>
+</html>
