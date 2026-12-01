@@ -823,11 +823,18 @@ input::placeholder{color:#7f927f}
  const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  const MAX_FILE = 10 * 1024 * 1024;
  const OPENS = '2026-12-10', CLOSES = '2027-01-24'; // registration window, India time
+ // Organizers can test before opening with …/bengalurathon/?test (the script must have TEST_MODE on).
+ const TEST = new URLSearchParams(location.search).has('test');
 
  {
   const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'});
   const box = document.getElementById('regClosed');
-  if (today < OPENS || today > CLOSES) {
+  if (TEST) {
+   const note = document.createElement('p');
+   note.className = 'errors';
+   note.textContent = 'Test mode: registrations sent from this page are marked as TEST in the Sheet.';
+   document.getElementById('regForm').prepend(note);
+  } else if (today < OPENS || today > CLOSES) {
    const early = today < OPENS;
    document.getElementById('closedTitle').textContent = early ? 'Registration opens on 10 December' : 'Registration has closed';
    document.getElementById('closedText').textContent = early
@@ -969,6 +976,7 @@ input::placeholder{color:#7f927f}
     canHost: val('canHost'), hostCount: $('hostCount').value, wantsHost: val('wantsHost'),
     total: c.total, paymentRef: $('paymentRef').value.trim(), comments: $('comments').value.trim(),
     website: $('website').value,
+    test: TEST,
     file: {name: f.name, type: f.type, data: await readFile(f)}
    };
    // text/plain keeps this a "simple" request that Google Apps Script accepts from any website
