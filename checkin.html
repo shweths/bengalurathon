@@ -49,6 +49,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .result{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;color:var(--ink);font-weight:500;min-height:0}
 .result small{display:block;color:var(--soft);font-weight:400}
 .msg{min-height:1.5em}
+.upibtn{width:100%}
+.upi{background:#fff;border-radius:12px;padding:14px;text-align:center;width:100%}
+.upi img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.upi .upiamt{font-family:"Cormorant Garamond",serif;font-size:34px;color:#c4660f;font-weight:600;margin-bottom:4px}
+.upi .note{color:#4a5d50}
 .give{margin:6px 0 0;padding-left:22px;font-size:20px}
 .band.ok .give{font-size:20px}
 </style>
@@ -148,6 +153,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
   } else {
    const left = el('div'); left.append(el('span', 'badge unpaid', 'Not paid'), el('div', 'note', 'Collect the payment before letting them in.'));
    pay.append(left, el('span', 'big', inr(d.total)));
+   const qrBtn = el('button', 'ghost upibtn', 'Show UPI QR to pay ' + inr(d.total));
+   qrBtn.type = 'button';
+   const qrBox = el('div', 'upi'); qrBox.hidden = true;
+   const img = el('img'); img.src = 'images/upi-qr.jpg'; img.alt = 'UPI QR code: sm.zeal@oksbi (Shwetha Reddy)';
+   qrBox.append(el('div', 'upiamt', 'Pay ' + inr(d.total)), img, el('div', 'note', 'Ask the dancer to scan this with any UPI app, then check their payment screen before tapping Received UPI.'));
+   qrBtn.onclick = () => { qrBox.hidden = !qrBox.hidden; qrBtn.textContent = qrBox.hidden ? 'Show UPI QR to pay ' + inr(d.total) : 'Hide UPI QR'; if (!qrBox.hidden) qrBox.scrollIntoView({behavior: 'smooth', block: 'center'}); };
+   pay.append(qrBtn, qrBox);
    const btns = el('div', 'payrow');
    ['Cash', 'UPI'].forEach(method => {
     const b = el('button', 'ghost', 'Received ' + method);
