@@ -215,6 +215,10 @@ input::placeholder{color:#7f927f}
 .pay div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .pay small{display:block;color:var(--soft);font-size:13px}
 .pay b{display:block;font-weight:500;overflow-wrap:anywhere}
+.pay .neft{grid-column:1/-1}
+.neft dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 16px;margin:6px 0 0}
+.neft dt{color:var(--soft);font-size:15px}
+.neft dd{margin:0;font-weight:500;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #payAmount{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--orange);line-height:1.1}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .refund{margin:4px 0 16px;color:var(--soft);font-size:15px}
@@ -712,8 +716,16 @@ input::placeholder{color:#7f927f}
       <div><small>Amount to pay</small><b id="payAmount">₹0</b></div>
       <div><small>UPI</small><b>sm.zeal@oksbi</b><b>sm.zeal-1@okhdfcbank</b></div>
       <div><small>PayPal</small><b>Dhulerb@gmail.com</b></div>
+      <div class="neft"><small>Bank transfer (NEFT / IMPS)</small>
+       <dl>
+        <dt>Account holder</dt><dd>Shwetha Reddy</dd>
+        <dt>Account number</dt><dd>50100199885285</dd>
+        <dt>IFSC</dt><dd>HDFC0000628</dd>
+        <dt>Bank</dt><dd>HDFC Bank, New BEL Road</dd>
+       </dl>
+      </div>
      </div>
-     <p class="hint">Paying by bank transfer (NEFT)? The bank details appear as soon as you've registered, or ask us on WhatsApp.</p>
+     <p class="hint">Pay the amount above using any one option, then upload a screenshot of the payment below.</p>
      <label class="f"><span>Screenshot of your payment confirmation <i>*</i></span>
       <input id="file" name="file" type="file" accept="image/*,application/pdf">
       <em>One image or PDF, up to 10 MB.</em>
@@ -734,10 +746,6 @@ input::placeholder{color:#7f927f}
     <svg class="celebrate" viewBox="0 0 120 130" aria-hidden="true"><use href="#coupleSym" x="20" y="4" width="80" height="124"/></svg>
     <h3>You're registered!</h3>
     <p>Thank you, <span id="doneName"></span>. We've emailed you a copy of your registration. We'll check your payment and confirm your pass.</p>
-    <div class="bank" id="bank" hidden>
-     <small>Bank transfer (NEFT) details</small>
-     <dl id="bankList"></dl>
-    </div>
     <p class="note">Questions? WhatsApp +91 98802 97101 or email bengalurathon.tango@gmail.com.</p>
    </div>
    </div>
@@ -984,12 +992,6 @@ input::placeholder{color:#7f927f}
    const out = await r.json();
    if (!out.ok) throw new Error(out.error || 'Something went wrong.');
    $('doneName').textContent = data.name;
-   if (out.bank) {
-    const rows = [['Account holder', out.bank.holder], ['Account number', out.bank.account], ['IFSC', out.bank.ifsc], ['Bank', out.bank.bank], ['Branch', out.bank.branch]];
-    const dl = $('bankList'); dl.innerHTML = '';
-    rows.forEach(([k, v]) => { if (!v) return; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
-    $('bank').hidden = false;
-   }
    form.hidden = true;
    $('done').hidden = false;
    $('done').focus();
