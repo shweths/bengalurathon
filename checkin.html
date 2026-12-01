@@ -55,11 +55,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .upi img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
 .upi .upiamt{font-family:"Cormorant Garamond",serif;font-size:34px;color:#c4660f;font-weight:600;margin-bottom:4px}
 .upi .note{color:#4a5d50}
+.loader{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 12px;text-align:center;font-size:20px;font-weight:600}
+.loader .muted{font-weight:400;max-width:30ch}
+.spin{width:48px;height:48px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--orange);animation:spin .8s linear infinite}
+.spin.sm{display:inline-block;width:20px;height:20px;border-width:3px;vertical-align:-4px;margin-right:10px;border-color:rgba(0,0,0,.25);border-top-color:currentColor}
+button.busy{opacity:1!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
 .give{margin:6px 0 0;padding-left:22px;font-size:20px}
 .band.ok .give{font-size:20px}
 </style>
 <main>
  <div class="top"><h1>Bengalurathon check-in</h1><span class="muted" id="who"></span></div>
+
+ <section class="card" id="booting"><div class="loader" role="status"><span class="spin"></span><span>Opening check-in…</span></div></section>
 
  <section class="card" id="signin" hidden>
   <h2 style="font-size:28px;margin-bottom:6px">Volunteer sign-in</h2>
@@ -100,29 +109,50 @@ button:disabled{opacity:.4;cursor:not-allowed}
   return out;
  }
 
+ // Big, obvious "working" indicator. After a few seconds it explains the wait (Google can be slow to wake up).
+ function loader(text) {
+  const w = el('div', 'loader'); w.setAttribute('role', 'status');
+  const sub = el('span', 'muted', '');
+  w.append(el('span', 'spin'), el('span', '', text), sub);
+  setTimeout(() => { if (w.isConnected) sub.textContent = 'Still working\u2026 the Google sheet can take up to 10 seconds. Please wait.'; }, 4000);
+  return w;
+ }
+ function busy(btn, text) {
+  btn.disabled = true; btn.classList.add('busy');
+  const old = btn.textContent; btn.replaceChildren(el('span', 'spin sm'), text);
+  return () => { btn.disabled = false; btn.classList.remove('busy'); btn.textContent = old; };
+ }
+
  function showSignin(msg) {
+  $('booting').hidden = true;
   $('signin').hidden = false; $('app').hidden = true; $('who').textContent = '';
   $('signinMsg').textContent = msg || '';
  }
 
  async function start() {
   if (!creds) return showSignin();
+  const t = new URLSearchParams(location.search).get('t');
+  // Fetch the dancer at the same time as signing in, so the volunteer waits once, not twice.
+  const pending = t ? call('lookup', {ticket: t}) : null;
+  if (pending) pending.catch(() => {});
+  $('booting').hidden = false; $('signin').hidden = true; $('app').hidden = true;
+  $('booting').replaceChildren(loader(t ? 'Loading dancer\u2026' : 'Opening check-in\u2026'));
   try {
    ctx = await call('hello');
   } catch (e) { return showSignin(e.message); }
-  $('signin').hidden = true; $('app').hidden = false;
+  $('booting').hidden = true; $('signin').hidden = true; $('app').hidden = false;
   $('who').textContent = ctx.vol;
   $('dayNote').hidden = !!ctx.todayLabel && !ctx.test;
   $('dayNote').textContent = ctx.test ? 'Rehearsal mode: acting as if today is ' + ctx.todayLabel + '.' :
    'Today is not a marathon day. You can look up dancers and record payments; check-in opens on 22 January.';
   if (ctx.test) $('dayNote').hidden = false;
-  const t = new URLSearchParams(location.search).get('t');
-  if (t) lookup(t);
+  if (t) lookup(t, pending);
  }
 
- async function lookup(ticket) {
-  const card = $('dancerCard'); card.hidden = false; card.replaceChildren(el('p', 'muted', 'Loading\u2026'));
-  try { render((await call('lookup', {ticket})).dancer); }
+ async function lookup(ticket, pending) {
+  const card = $('dancerCard'); card.hidden = false; card.replaceChildren(loader('Loading dancer\u2026'));
+  card.scrollIntoView({behavior: 'smooth', block: 'start'});
+  try { render((await (pending || call('lookup', {ticket}))).dancer); }
   catch (e) { card.replaceChildren(el('p', 'band bad', e.message)); }
   card.scrollIntoView({behavior: 'smooth', block: 'start'});
  }
@@ -199,7 +229,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
  }
 
  async function act(btn, action, extra) {
-  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Saving\u2026';
+  const others = [...$('dancerCard').querySelectorAll('button')].filter(b => b !== btn && !b.disabled);
+  others.forEach(b => b.disabled = true);
+  const done = busy(btn, 'Saving\u2026');
   try {
    const out = await call(action, extra);
    let flash = null;
@@ -213,7 +245,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
    else if (out.message) flash = el('p', 'band ' + (/already/i.test(out.message) ? 'warn' : 'ok'), out.message);
    render(out.dancer, flash, !!out.checkedIn);
   } catch (e) {
-   btn.disabled = false; btn.textContent = label;
+   done(); others.forEach(b => b.disabled = false);
    $('dancerCard').prepend(el('p', 'band bad', e.message));
   }
  }
@@ -221,14 +253,15 @@ button:disabled{opacity:.4;cursor:not-allowed}
  $('signinForm').addEventListener('submit', async e => {
   e.preventDefault();
   creds = {vol: $('vol').value.trim().toLowerCase(), pin: $('pin').value.trim()};
-  $('signinMsg').textContent = 'Checking\u2026';
-  try { await call('hello'); try { localStorage.setItem('bt_vol', JSON.stringify(creds)); } catch (_) {} start(); }
-  catch (err) { creds = null; $('signinMsg').textContent = err.message; }
+  $('signinMsg').textContent = '';
+  const done = busy(e.submitter || $('signinForm').querySelector('button'), 'Checking\u2026');
+  try { await call('hello'); try { localStorage.setItem('bt_vol', JSON.stringify(creds)); } catch (_) {} done(); start(); }
+  catch (err) { done(); creds = null; $('signinMsg').textContent = err.message; }
  });
 
  $('searchForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const box = $('results'); box.replaceChildren(el('p', 'muted', 'Searching\u2026'));
+  const box = $('results'); box.replaceChildren(loader('Searching\u2026'));
   try {
    const out = await call('search', {q: $('q').value});
    box.replaceChildren();
