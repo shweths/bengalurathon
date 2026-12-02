@@ -51,6 +51,9 @@ nav .btn{padding:9px 18px;font-size:15px}
 .menu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* hero */
 .hero img{width:100%;aspect-ratio:1200/628;object-fit:cover}
+.hero{position:relative}
+.hero-tango{position:absolute;left:50%;bottom:76%;transform:translateX(-50%);display:flex;gap:3.2%;width:34%;justify-content:center;color:#1d2a20;opacity:.82;pointer-events:none}
+.hero-tango svg{height:auto;width:16%;aspect-ratio:2/3}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:24px;align-items:center;padding-block:28px}
 .facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1;font-weight:600}
 .facts span{color:var(--soft);font-size:15px}
@@ -335,6 +338,7 @@ input::placeholder{color:#7f927f}
 <main id="top">
  <section class="hero">
   <img src="images/banner.jpg" alt="Tango Marathon 2027, Bengalurathon. A wild tango experience in Bengaluru, India. January 22–24, 9th edition. A misty forest at night.">
+  <div class="hero-tango" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#tgWalk"/></svg><svg viewBox="0 0 200 300"><use href="#tgBoleo"/></svg><svg viewBox="0 0 200 300"><use href="#tgLean"/></svg><svg viewBox="0 0 200 300" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg></div>
  </section>
 
  <section class="band alt" style="padding-block:0">
