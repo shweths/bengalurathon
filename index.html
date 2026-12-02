@@ -523,8 +523,9 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     </li>
     <li class="stop" data-edition="5">
      <div class="mark"><span>5</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>2023</b></div>
+     <button type="button" class="frame" data-gallery="2023" aria-label="See the 2023 posters"><img src="images/2023/friday.jpg" alt="5th edition poster: Bengalurathon 2023" loading="lazy"><span class="more">3 posters</span></button>
      <h3>5th edition · 2023</h3>
+     <p>January 27–29, 2023<br>Flux, Indiranagar</p>
     </li>
     <li class="stop pause">
      <div class="mark" aria-hidden="true"><span>&#10074;&#10074;</span></div>
@@ -1243,6 +1244,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   2027: [['cover','Bengalurathon 2027 · 9th edition'],['friday','Friday: Fierce Mirada'],['saturday','Saturday: Elegance'],['sunday','Sunday: Grounded Grace'],['afterparty','After party: Elusive'],['venue','Venue: Eden Park'],['partilonga','After party venue'],['pricing','Pricing']].map(([f,c]) => ['images/' + f + '.jpg', c]),
   2025: [['cover','Bengalurathon 2025 · 7th edition'],['galaxy-party','Galaxy tango party · Eden Park'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['pricing','Pricing']].map(([f,c]) => ['images/2025/' + f + '.jpg', c]),
   2024: [['cover','Bengalurathon 2024 · 6th edition · Flower Power'],['venue','Venue: Courtyard, Shanthinagar'],['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2024/' + f + '.jpg', c]),
+  2023: [['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2023/' + f + '.jpg', c]),
   2026: [['cover','Bengalurathon 2026 · 8th edition'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['partilonga','Partilonga · Monday 26 January'],['venue','Venue: Eden Park'],['pricing','Pricing']].map(([f,c]) => ['images/2026/' + f + '.jpg', c])
  };
  const dlg = document.getElementById('gal'), img = document.getElementById('galImg'), cap = document.getElementById('galCap');
