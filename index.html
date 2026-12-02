@@ -249,8 +249,8 @@ input::placeholder{color:#7f927f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* tango silhouettes */
-#about,#schedule,#pricing,#contact{position:relative;overflow:hidden}
-#about>.wrap,#schedule>.wrap,#pricing>.wrap,#contact>.wrap{position:relative;z-index:1}
+#about,#schedule,#venue,#pricing,#contact{position:relative;overflow:hidden}
+#about>.wrap,#schedule>.wrap,#venue>.wrap,#pricing>.wrap,#contact>.wrap{position:relative;z-index:1}
 .tg-deco{position:absolute;pointer-events:none;color:var(--ink);opacity:.07;height:clamp(150px,20vw,260px);width:auto;aspect-ratio:2/3}
 .tg-deco.orange{color:var(--orange);opacity:.12}
 .tg-deco.tr{top:clamp(16px,3vw,40px);right:clamp(8px,4vw,60px)}
@@ -520,6 +520,7 @@ input::placeholder{color:#7f927f}
  </section>
 
  <section class="band" id="venue">
+  <svg class="tg-deco tr sm flip" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg>
   <div class="wrap">
    <h2>Venues</h2>
    <p class="note">Dance three nights in the city, then head out of town for the all-night Partilonga.</p>
