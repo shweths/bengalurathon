@@ -273,6 +273,15 @@ input::placeholder{color:#7f927f}
 button.frame{padding:0;width:100%;cursor:zoom-in;position:relative;font:inherit;color:inherit}
 button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .frame .more{position:absolute;right:8px;bottom:8px;background:rgba(8,20,13,.82);color:var(--ink);font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px}
+.frame.first svg{display:block;width:100%;height:100%}
+.first-yr{font:600 30px "Cormorant Garamond",Georgia,serif;fill:var(--ink);font-variant-numeric:lining-nums}
+.first-sub{font:500 9px Jost,system-ui,sans-serif;letter-spacing:.3em;fill:var(--orange)}
+.first-cap{font:italic 600 13px "Cormorant Garamond",Georgia,serif;fill:#5a4a32}
+.first-line{font:400 12.5px Jost,system-ui,sans-serif;fill:var(--soft)}
+.first-line.em{font:italic 600 17px "Cormorant Garamond",Georgia,serif;fill:var(--orange)}
+.first-flash{animation:flash 3.2s ease-in-out infinite}
+@keyframes flash{0%,80%,100%{opacity:.25}88%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.first-flash{animation:none}}
 /* poster gallery */
 .gal{border:0;padding:0;background:transparent;max-width:min(92vw,760px);width:100%;color:var(--ink)}
 .gal::backdrop{background:rgba(4,10,6,.88)}
@@ -561,8 +570,28 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     </li>
     <li class="stop" data-edition="1">
      <div class="mark"><span>1</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>2017</b></div>
+     <div class="frame first" role="img" aria-label="Illustrated poster: an empty instant photo with a tango couple drawn in, and the words: 2017, the first one, we didn't capture this tango moment, but we danced it.">
+      <svg viewBox="0 0 240 300" aria-hidden="true">
+       <defs><linearGradient id="firstSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a2b"/><stop offset="1" stop-color="#0c1d14"/></linearGradient></defs>
+       <rect width="240" height="300" fill="url(#firstSky)"/>
+       <g fill="#f4f1de" opacity=".7"><circle cx="28" cy="30" r="1.4"/><circle cx="206" cy="24" r="1.8"/><circle cx="214" cy="70" r="1.2"/><circle cx="36" cy="88" r="1.2"/><circle cx="120" cy="14" r="1.2"/><circle cx="182" cy="44" r="1"/></g>
+       <text x="120" y="40" text-anchor="middle" class="first-yr">2017</text>
+       <text x="120" y="58" text-anchor="middle" class="first-sub">THE FIRST ONE</text>
+       <g transform="rotate(-6 120 150)">
+        <rect x="62" y="74" width="116" height="134" rx="3" fill="#f4f1de"/>
+        <rect x="70" y="82" width="100" height="96" fill="#1d3527"/>
+        <g class="first-flash" fill="#f39a3d"><circle cx="160" cy="92" r="3"/></g>
+        <svg x="96" y="88" width="56" height="84" viewBox="0 0 200 300"><g color="#f4f1de"><use href="#tgWalk"/></g></svg>
+        <path d="M150 104 l3 -6 l3 6 l-3 -2 z" fill="#f39a3d" opacity=".9"/>
+        <text x="120" y="198" text-anchor="middle" class="first-cap">not captured ♡</text>
+       </g>
+       <text x="120" y="244" text-anchor="middle" class="first-line">We didn't capture this</text>
+       <text x="120" y="262" text-anchor="middle" class="first-line">tango moment in time,</text>
+       <text x="120" y="282" text-anchor="middle" class="first-line em">but we danced it.</text>
+      </svg>
+     </div>
      <h3>1st edition · 2017</h3>
+     <p>Where it all began.</p>
     </li>
    </ol>
   </div>
