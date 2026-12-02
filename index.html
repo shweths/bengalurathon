@@ -290,6 +290,13 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .stop p{margin:0 0 12px;color:var(--soft);font-size:15px}
 .stop.now h3{color:var(--orange)}
 .swipe{white-space:nowrap}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:6px;background:transparent;color:var(--ink);border:1.5px solid #4b6b56;border-radius:999px;padding:8px 18px 8px 8px;font:inherit;font-weight:600;cursor:pointer}
+.watch:hover{border-color:var(--orange)}
+.watch .play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#1a0f02;font-size:13px;padding-left:2px}
+.watch small{color:var(--soft);font-weight:400}
+.vid{border:0;padding:0;background:transparent;width:min(94vw,960px)}
+.vid::backdrop{background:rgba(4,10,6,.9)}
+.vid video{width:100%;display:block;border-radius:10px;background:#000}
 .road-head{display:flex;justify-content:space-between;align-items:end;gap:16px}
 .road-nav{display:flex;gap:8px}
 .road-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #4b6b56;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
@@ -495,6 +502,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   <div class="wrap">
    <div class="road-head"><h2>Our Journey</h2><div class="road-nav"><button type="button" id="roadPrev" aria-label="Newer editions">&larr;</button><button type="button" id="roadNext" aria-label="Older editions">&rarr;</button></div></div>
    <p class="note">Nine editions since 2017, from this year's back to the very first Bengalurathon. <span class="swipe">Swipe to walk through them &rarr;</span></p>
+   <button type="button" class="watch" id="watchBtn"><span class="play" aria-hidden="true">&#9654;</span> Watch our journey <small>1 min</small></button>
    <ol class="road" id="road">
     <li class="stop now" data-edition="9">
      <div class="mark"><span>9</span></div>
@@ -525,7 +533,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
      <div class="mark"><span>5</span></div>
      <button type="button" class="frame" data-gallery="2023" aria-label="See the 2023 posters"><img src="images/2023/friday.jpg" alt="5th edition poster: Bengalurathon 2023" loading="lazy"><span class="more">3 posters</span></button>
      <h3>5th edition · 2023</h3>
-     <p>January 27–29, 2023<br>Flux, Indiranagar</p>
+     <p>January 27–29, 2023<br>Paradise theme · Flux, Indiranagar</p>
     </li>
     <li class="stop pause">
      <div class="mark" aria-hidden="true"><span>&#10074;&#10074;</span></div>
@@ -537,18 +545,19 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
      <div class="mark"><span>4</span></div>
      <button type="button" class="frame" data-gallery="2020" aria-label="See the 2020 photos"><img src="images/2020/group-photo.jpg" alt="Dancers in sarees and kurtas at Bengalurathon 2020" loading="lazy" style="object-position:center"><span class="more">2 photos</span></button>
      <h3>4th edition · 2020</h3>
-     <p>January 25–26, 2020</p>
+     <p>January 25–26, 2020<br>Winter Wonderland theme</p>
     </li>
     <li class="stop" data-edition="3">
      <div class="mark"><span>3</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>2019</b></div>
+     <button type="button" class="frame" data-gallery="2019" aria-label="See the 2019 photos"><img src="images/2019/dancing.jpg" alt="Couples dancing among hanging leaves at Bengalurathon 2019" loading="lazy" style="object-position:center"><span class="more">3 photos</span></button>
      <h3>3rd edition · 2019</h3>
-     <p>January 26–27, 2019</p>
+     <p>January 26–27, 2019<br>Jungle Book theme</p>
     </li>
     <li class="stop" data-edition="2">
      <div class="mark"><span>2</span></div>
-     <button type="button" class="frame" data-gallery="2018" aria-label="See the 2018 photo"><img src="images/2018/group-photo.jpg" alt="Dancers together at Bengalurathon 2018" loading="lazy" style="object-position:center"><span class="more">1 photo</span></button>
+     <button type="button" class="frame" data-gallery="2018" aria-label="See the 2018 photos"><img src="images/2018/group-photo.jpg" alt="Dancers together at Bengalurathon 2018" loading="lazy" style="object-position:center"><span class="more">3 photos</span></button>
      <h3>2nd edition · 2018</h3>
+     <p>Floral theme</p>
     </li>
     <li class="stop" data-edition="1">
      <div class="mark"><span>1</span></div>
@@ -1236,6 +1245,20 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
  }
 }
 </script>
+<dialog class="vid" id="vid" aria-label="Our journey video">
+ <video id="vidEl" controls playsinline preload="none" poster="images/our-journey-poster.jpg"><source src="images/our-journey.mp4" type="video/mp4"></video>
+ <div class="gal-bar"><button type="button" id="vidClose">Close</button></div>
+</dialog>
+<script>
+{
+ const d = document.getElementById('vid'), v = document.getElementById('vidEl');
+ document.getElementById('watchBtn').onclick = () => { d.showModal(); v.play().catch(() => {}); };
+ const close = () => { v.pause(); d.close(); };
+ document.getElementById('vidClose').onclick = close;
+ d.addEventListener('click', e => { if (e.target === d) close(); });
+ d.addEventListener('close', () => v.pause());
+}
+</script>
 <dialog class="gal" id="gal" aria-label="Posters">
  <figure><img id="galImg" alt=""><figcaption id="galCap"></figcaption></figure>
  <div class="gal-bar"><button type="button" id="galPrev" aria-label="Previous poster">&larr;</button><button type="button" id="galClose">Close</button><button type="button" id="galNext" aria-label="Next poster">&rarr;</button></div>
@@ -1248,7 +1271,8 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   2024: [['cover','Bengalurathon 2024 · 6th edition · Flower Power'],['venue','Venue: Courtyard, Shanthinagar'],['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2024/' + f + '.jpg', c]),
   2023: [['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2023/' + f + '.jpg', c]),
   2020: [['group-photo','Bengalurathon 2020 · everyone together in sarees and kurtas'],['dancing','Dancing at Bengalurathon 2020']].map(([f,c]) => ['images/2020/' + f + '.jpg', c]),
-  2018: [['group-photo','Bengalurathon 2018 · everyone together']].map(([f,c]) => ['images/2018/' + f + '.jpg', c]),
+  2018: [['group-photo','Bengalurathon 2018 · everyone together'],['dancing-1','Floral theme'],['dancing-2','Floral theme']].map(([f,c]) => ['images/2018/' + f + '.jpg', c]),
+  2019: [['dancing','Jungle Book theme'],['dance-floor','On the dance floor'],['decor','The swing on the dance floor']].map(([f,c]) => ['images/2019/' + f + '.jpg', c]),
   2026: [['cover','Bengalurathon 2026 · 8th edition'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['partilonga','Partilonga · Monday 26 January'],['venue','Venue: Eden Park'],['pricing','Pricing']].map(([f,c]) => ['images/2026/' + f + '.jpg', c])
  };
  const dlg = document.getElementById('gal'), img = document.getElementById('galImg'), cap = document.getElementById('galCap');
