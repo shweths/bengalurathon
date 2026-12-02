@@ -282,6 +282,11 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .first-flash{animation:flash 3.2s ease-in-out infinite}
 @keyframes flash{0%,80%,100%{opacity:.25}88%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.first-flash{animation:none}}
+.pause-heart{transform-box:fill-box;transform-origin:center;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.25)}80%{transform:scale(1)}88%{transform:scale(1.15)}}
+.pause-dots{animation:dots 6s linear infinite}
+@keyframes dots{to{stroke-dashoffset:-70}}
+@media(prefers-reduced-motion:reduce){.pause-heart,.pause-dots{animation:none}}
 /* poster gallery */
 .gal{border:0;padding:0;background:transparent;max-width:min(92vw,760px);width:100%;color:var(--ink)}
 .gal::backdrop{background:rgba(4,10,6,.88)}
@@ -545,8 +550,45 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
      <p>January 27–29, 2023<br>Paradise theme · Flux, Indiranagar</p>
     </li>
     <li class="stop pause">
-     <div class="mark" aria-hidden="true"><span>&#10074;&#10074;</span></div>
-     <div class="frame placeholder pause-frame"><b>2021–2022</b><span>The pause</span></div>
+     <div class="mark" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg></div>
+     <div class="frame first pause-art" role="img" aria-label="Illustrated poster: two little houses at night, a dancer alone in each lit window reaching towards the other, joined by a dotted line and a heart. Words: 2021 to 2022, the pause. We danced in our living rooms and saved the embrace for later.">
+      <svg viewBox="0 0 240 300" aria-hidden="true">
+       <rect width="240" height="300" fill="url(#firstSky)"/>
+       <g fill="#f4f1de" opacity=".7"><circle cx="24" cy="26" r="1.4"/><circle cx="212" cy="30" r="1.8"/><circle cx="196" cy="74" r="1.1"/><circle cx="40" cy="70" r="1.1"/><circle cx="150" cy="14" r="1.2"/></g>
+       <circle cx="200" cy="52" r="10" fill="#f4f1de" opacity=".9"/><circle cx="205" cy="48" r="9" fill="#173a2b"/>
+       <text x="120" y="38" text-anchor="middle" class="first-yr" style="font-size:24px">2021–2022</text>
+       <text x="120" y="56" text-anchor="middle" class="first-sub">THE PAUSE</text>
+       <!-- two houses -->
+       <g fill="#2a4a36"><path d="M22 128 L64 98 L106 128 Z"/><path d="M134 128 L176 98 L218 128 Z"/></g>
+       <rect x="28" y="126" width="72" height="80" fill="#21402e"/><rect x="140" y="126" width="72" height="80" fill="#21402e"/>
+       <rect x="38" y="136" width="52" height="58" rx="2" fill="#f7c26b" class="pause-win"/><rect x="150" y="136" width="52" height="58" rx="2" fill="#f7c26b" class="pause-win w2"/>
+       <g stroke="#21402e" stroke-width="2"><path d="M64 136 V194 M38 165 H90"/><path d="M176 136 V194 M150 165 H202"/></g>
+       <!-- leader alone, reaching right -->
+       <g fill="#1d2a20" stroke="#1d2a20" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="148" r="5.5" stroke="none"/>
+        <path d="M60 155 L61 176" stroke-width="9" fill="none"/>
+        <path d="M59 176 L55 192 M63 176 L69 192" stroke-width="4.5" fill="none"/>
+        <path d="M63 160 L76 154" stroke-width="3.5" fill="none"/>
+        <path d="M58 160 L52 168" stroke-width="3.5" fill="none"/>
+       </g>
+       <!-- follower alone, reaching left -->
+       <g fill="#1d2a20" stroke="#1d2a20" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="181" cy="149" r="5" stroke="none"/><circle cx="186" cy="145" r="3" stroke="none"/>
+        <path d="M181 155 L181 170" stroke-width="7" fill="none"/>
+        <path d="M175 169 L187 169 L191 184 L171 184 Z" stroke="none" fill="#2a6fdb"/>
+        <path d="M178 184 L176 193 M185 184 L187 193" stroke-width="3" fill="none"/>
+        <path d="M179 160 L166 154" stroke-width="3" fill="none"/>
+       </g>
+       <!-- dotted line and heart between them -->
+       <path d="M80 152 Q120 96 160 152" fill="none" stroke="#f39a3d" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" class="pause-dots"/>
+       <path class="pause-heart" d="M120 122 C114 114 106 120 112 127 L120 134 L128 127 C134 120 126 114 120 122 Z" fill="#f39a3d"/>
+       <g fill="#f4f1de" opacity=".55" font-size="11"><text x="96" y="104">&#9834;</text><text x="138" y="100">&#9835;</text></g>
+       <rect x="0" y="206" width="240" height="4" fill="#173a2b"/>
+       <text x="120" y="238" text-anchor="middle" class="first-line">We danced in our living rooms</text>
+       <text x="120" y="256" text-anchor="middle" class="first-line">and saved the embrace</text>
+       <text x="120" y="278" text-anchor="middle" class="first-line em">for later.</text>
+      </svg>
+     </div>
      <h3>The COVID years</h3>
      <p>We waited, and came back dancing.</p>
     </li>
