@@ -262,6 +262,10 @@ input::placeholder{color:#7f927f}
 .stop::after{content:"";position:absolute;top:12px;left:calc(50% + 34px);width:30px;height:18px;background:
  radial-gradient(ellipse 4px 6px at 8px 6px,var(--ink) 98%,transparent),radial-gradient(ellipse 4px 6px at 22px 12px,var(--orange) 98%,transparent);opacity:.75}
 .stop:last-child::after{display:none}
+.pause .mark{border-style:dashed;color:var(--soft);font-size:11px;letter-spacing:-1px}
+.pause-frame{border-style:dashed!important;background:transparent!important}
+.pause-frame b{font-size:28px!important}
+.pause-frame span{color:var(--soft);font-size:15px}
 .mark{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid #4b6b56;display:grid;place-items:center;font-weight:600;z-index:1}
 .stop.now .mark{background:var(--orange);border-color:var(--orange);color:#1a0f02;box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 25%,transparent)}
 .frame{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
@@ -490,7 +494,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
  <section class="band alt" id="journey">
   <div class="wrap">
    <div class="road-head"><h2>Our Journey</h2><div class="road-nav"><button type="button" id="roadPrev" aria-label="Newer editions">&larr;</button><button type="button" id="roadNext" aria-label="Older editions">&rarr;</button></div></div>
-   <p class="note">Nine editions of dancing together, from this year's back to the very first Bengalurathon. <span class="swipe">Swipe to walk through them &rarr;</span></p>
+   <p class="note">Nine editions since 2016, from this year's back to the very first Bengalurathon. <span class="swipe">Swipe to walk through them &rarr;</span></p>
    <ol class="road" id="road">
     <li class="stop now" data-edition="9">
      <div class="mark"><span>9</span></div>
@@ -507,38 +511,46 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     </li>
     <li class="stop" data-edition="7">
      <div class="mark"><span>7</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>7th</b></div>
-     <h3>7th edition</h3>
+     <button type="button" class="frame" data-gallery="2025" aria-label="See the 2025 posters"><img src="images/2025/cover.jpg" alt="7th edition poster: Bengalurathon 2025" loading="lazy"><span class="more">6 posters</span></button>
+     <h3>7th edition · 2025</h3>
+     <p>January 24–26, 2025<br>Galaxy theme · Eden Park</p>
     </li>
     <li class="stop" data-edition="6">
      <div class="mark"><span>6</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>6th</b></div>
-     <h3>6th edition</h3>
+     <button type="button" class="frame" data-gallery="2024" aria-label="See the 2024 posters"><img src="images/2024/cover.jpg" alt="6th edition poster: Bengalurathon 2024" loading="lazy"><span class="more">5 posters</span></button>
+     <h3>6th edition · 2024</h3>
+     <p>January 26–28, 2024<br>Flower Power · Courtyard, Shanthinagar</p>
     </li>
     <li class="stop" data-edition="5">
      <div class="mark"><span>5</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg><b>5th</b></div>
-     <h3>5th edition</h3>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>2023</b></div>
+     <h3>5th edition · 2023</h3>
+    </li>
+    <li class="stop pause">
+     <div class="mark" aria-hidden="true"><span>&#10074;&#10074;</span></div>
+     <div class="frame placeholder pause-frame"><b>2020–2022</b><span>The pause</span></div>
+     <h3>The COVID years</h3>
+     <p>We waited, and came back dancing.</p>
     </li>
     <li class="stop" data-edition="4">
      <div class="mark"><span>4</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>4th</b></div>
-     <h3>4th edition</h3>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>2019</b></div>
+     <h3>4th edition · 2019</h3>
     </li>
     <li class="stop" data-edition="3">
      <div class="mark"><span>3</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>3rd</b></div>
-     <h3>3rd edition</h3>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>2018</b></div>
+     <h3>3rd edition · 2018</h3>
     </li>
     <li class="stop" data-edition="2">
      <div class="mark"><span>2</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>2nd</b></div>
-     <h3>2nd edition</h3>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg><b>2017</b></div>
+     <h3>2nd edition · 2017</h3>
     </li>
     <li class="stop" data-edition="1">
      <div class="mark"><span>1</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg><b>1st</b></div>
-     <h3>1st edition</h3>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>2016</b></div>
+     <h3>1st edition · 2016</h3>
     </li>
    </ol>
   </div>
@@ -1229,6 +1241,8 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 {
  const G = {
   2027: [['cover','Bengalurathon 2027 · 9th edition'],['friday','Friday: Fierce Mirada'],['saturday','Saturday: Elegance'],['sunday','Sunday: Grounded Grace'],['afterparty','After party: Elusive'],['venue','Venue: Eden Park'],['partilonga','After party venue'],['pricing','Pricing']].map(([f,c]) => ['images/' + f + '.jpg', c]),
+  2025: [['cover','Bengalurathon 2025 · 7th edition'],['galaxy-party','Galaxy tango party · Eden Park'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['pricing','Pricing']].map(([f,c]) => ['images/2025/' + f + '.jpg', c]),
+  2024: [['cover','Bengalurathon 2024 · 6th edition · Flower Power'],['venue','Venue: Courtyard, Shanthinagar'],['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2024/' + f + '.jpg', c]),
   2026: [['cover','Bengalurathon 2026 · 8th edition'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['partilonga','Partilonga · Monday 26 January'],['venue','Venue: Eden Park'],['pricing','Pricing']].map(([f,c]) => ['images/2026/' + f + '.jpg', c])
  };
  const dlg = document.getElementById('gal'), img = document.getElementById('galImg'), cap = document.getElementById('galCap');
