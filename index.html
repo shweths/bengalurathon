@@ -251,6 +251,34 @@ input::placeholder{color:#7f927f}
 @media(max-width:600px){.row2,.pay{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* our journey */
+#journey{overflow:hidden}
+.road{list-style:none;margin:20px 0 0;padding:8px 0 18px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,22vw,240px);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;position:relative}
+.stop{scroll-snap-align:start;position:relative;padding-top:58px}
+.stop::before{content:"";position:absolute;top:21px;left:0;right:-28px;height:0;border-top:2px dashed #3f6a4f}
+.stop:last-child::before{right:50%}
+.stop::after{content:"";position:absolute;top:12px;left:calc(50% + 34px);width:30px;height:18px;background:
+ radial-gradient(ellipse 4px 6px at 8px 6px,var(--ink) 98%,transparent),radial-gradient(ellipse 4px 6px at 22px 12px,var(--orange) 98%,transparent);opacity:.75}
+.stop:last-child::after{display:none}
+.mark{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid #4b6b56;display:grid;place-items:center;font-weight:600;z-index:1}
+.stop.now .mark{background:var(--orange);border-color:var(--orange);color:#1a0f02;box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 25%,transparent)}
+.frame{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);background:linear-gradient(160deg,#173726,#0c1d14)}
+.frame.placeholder svg{height:52%;width:auto;opacity:.22}
+.frame.placeholder b{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:600;opacity:.5}
+.stop.now .frame{border-color:var(--orange);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.stop h3{font-size:22px;margin:14px 0 4px}
+.stop p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.stop.now h3{color:var(--orange)}
+.swipe{white-space:nowrap}
+.road-head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.road-nav{display:flex;gap:8px}
+.road-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #4b6b56;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.road-nav button:hover:not(:disabled){border-color:var(--orange);color:var(--orange)}
+.road-nav button:disabled{opacity:.3;cursor:default}
+@media(min-width:1100px){.swipe{display:none}}
 /* tango silhouettes */
 #about,#schedule,#venue,#pricing,#contact{position:relative;overflow:hidden}
 #about>.wrap,#schedule>.wrap,#venue>.wrap,#pricing>.wrap,#contact>.wrap{position:relative;z-index:1}
@@ -326,6 +354,7 @@ input::placeholder{color:#7f927f}
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">&#9776;</span> Menu</button>
   <div class="links" id="navLinks">
    <a href="#about">About</a>
+   <a href="#journey">Our Journey</a>
    <a href="#schedule">Schedule</a>
    <a href="#venue">Venue</a>
    <a href="#pricing">Pricing</a>
@@ -445,7 +474,63 @@ input::placeholder{color:#7f927f}
   </div>
  </section>
 
- <section class="band alt" id="schedule">
+ <section class="band alt" id="journey">
+  <div class="wrap">
+   <div class="road-head"><h2>Our Journey</h2><div class="road-nav"><button type="button" id="roadPrev" aria-label="Earlier editions">&larr;</button><button type="button" id="roadNext" aria-label="Later editions">&rarr;</button></div></div>
+   <p class="note">Nine editions of dancing together, from the very first Bengalurathon to this year's. <span class="swipe">Swipe to walk through them &rarr;</span></p>
+   <ol class="road" id="road">
+    <li class="stop" data-edition="1">
+     <div class="mark"><span>1</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>1st</b></div>
+     <h3>1st edition</h3>
+    </li>
+    <li class="stop" data-edition="2">
+     <div class="mark"><span>2</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>2nd</b></div>
+     <h3>2nd edition</h3>
+    </li>
+    <li class="stop" data-edition="3">
+     <div class="mark"><span>3</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>3rd</b></div>
+     <h3>3rd edition</h3>
+    </li>
+    <li class="stop" data-edition="4">
+     <div class="mark"><span>4</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg><b>4th</b></div>
+     <h3>4th edition</h3>
+    </li>
+    <li class="stop" data-edition="5">
+     <div class="mark"><span>5</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg><b>5th</b></div>
+     <h3>5th edition</h3>
+    </li>
+    <li class="stop" data-edition="6">
+     <div class="mark"><span>6</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>6th</b></div>
+     <h3>6th edition</h3>
+    </li>
+    <li class="stop" data-edition="7">
+     <div class="mark"><span>7</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg><b>7th</b></div>
+     <h3>7th edition</h3>
+    </li>
+    <li class="stop" data-edition="8">
+     <div class="mark"><span>8</span></div>
+     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg><b>8th</b></div>
+     <h3>8th edition</h3>
+    </li>
+    <li class="stop now" data-edition="9">
+     <div class="mark"><span>9</span></div>
+     <a class="frame" href="#register"><img src="images/cover.jpg" alt="9th edition poster: Bengalurathon 2027" loading="lazy"></a>
+     <h3>9th edition</h3>
+     <p>January 22–24, 2027<br>Inspired by Nagarhole</p>
+     <a class="btn" href="#register">Register</a>
+    </li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="band" id="schedule">
   <svg class="tg-deco tr" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg>
   
   <div class="wrap">
@@ -523,7 +608,7 @@ input::placeholder{color:#7f927f}
   </div>
  </section>
 
- <section class="band" id="venue">
+ <section class="band alt" id="venue">
   <svg class="tg-deco tr sm flip" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg>
   <div class="wrap">
    <h2>Venues</h2>
@@ -629,7 +714,7 @@ input::placeholder{color:#7f927f}
   </div>
  </section>
 
- <section class="band alt" id="pricing">
+ <section class="band" id="pricing">
   <svg class="tg-deco tr sm" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg>
   
   <div class="wrap">
@@ -658,7 +743,7 @@ input::placeholder{color:#7f927f}
   </div>
  </section>
 
- <section class="band" id="register">
+ <section class="band alt" id="register">
   <div class="wrap reg">
    <div class="reg-intro">
     <h2>Register</h2>
@@ -839,7 +924,7 @@ input::placeholder{color:#7f927f}
   </div>
  </section>
 
- <section class="band alt" id="contact">
+ <section class="band" id="contact">
   
   <div class="wrap contact">
    <div>
@@ -863,7 +948,7 @@ input::placeholder{color:#7f927f}
  </section>
 </main>
 
-<footer class="band" style="padding-block:28px">
+<footer class="band alt" style="padding-block:28px">
  <div class="wrap">
   <span class="foot-tango" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#tgWalk"/></svg><svg viewBox="0 0 200 300"><use href="#tgBoleo"/></svg><svg viewBox="0 0 200 300"><use href="#tgLean"/></svg><svg viewBox="0 0 200 300" style="transform:scaleX(-1)"><use href="#tgWalk"/></svg></span>
   <span>Bengalurathon 2027 · Tango Marathon · 9th edition</span>
@@ -1110,5 +1195,17 @@ input::placeholder{color:#7f927f}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
+<script>
+{
+ const road = document.getElementById('road'), prev = document.getElementById('roadPrev'), next = document.getElementById('roadNext');
+ if (road) {
+  const step = () => road.querySelector('.stop').offsetWidth + 28;
+  const sync = () => { prev.disabled = road.scrollLeft < 4; next.disabled = road.scrollLeft + road.clientWidth >= road.scrollWidth - 4; };
+  prev.onclick = () => road.scrollBy({left: -step() * 2, behavior: 'smooth'});
+  next.onclick = () => road.scrollBy({left: step() * 2, behavior: 'smooth'});
+  road.addEventListener('scroll', sync, {passive: true}); addEventListener('resize', sync); sync();
+ }
+}
+</script>
 </body>
 </html>
