@@ -535,8 +535,9 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     </li>
     <li class="stop" data-edition="4">
      <div class="mark"><span>4</span></div>
-     <div class="frame placeholder"><svg viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg><b>2020</b></div>
+     <button type="button" class="frame" data-gallery="2020" aria-label="See the 2020 photos"><img src="images/2020/group-photo.jpg" alt="Dancers in sarees and kurtas at Bengalurathon 2020" loading="lazy" style="object-position:center"><span class="more">2 photos</span></button>
      <h3>4th edition · 2020</h3>
+     <p>January 25–26, 2020</p>
     </li>
     <li class="stop" data-edition="3">
      <div class="mark"><span>3</span></div>
@@ -1245,6 +1246,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   2025: [['cover','Bengalurathon 2025 · 7th edition'],['galaxy-party','Galaxy tango party · Eden Park'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['pricing','Pricing']].map(([f,c]) => ['images/2025/' + f + '.jpg', c]),
   2024: [['cover','Bengalurathon 2024 · 6th edition · Flower Power'],['venue','Venue: Courtyard, Shanthinagar'],['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2024/' + f + '.jpg', c]),
   2023: [['friday','Friday · saree & kurta milonga'],['saturday','Saturday'],['sunday','Sunday']].map(([f,c]) => ['images/2023/' + f + '.jpg', c]),
+  2020: [['group-photo','Bengalurathon 2020 · everyone together in sarees and kurtas'],['dancing','Dancing at Bengalurathon 2020']].map(([f,c]) => ['images/2020/' + f + '.jpg', c]),
   2026: [['cover','Bengalurathon 2026 · 8th edition'],['friday','Friday · saree & kurta night'],['saturday','Saturday'],['sunday','Sunday'],['partilonga','Partilonga · Monday 26 January'],['venue','Venue: Eden Park'],['pricing','Pricing']].map(([f,c]) => ['images/2026/' + f + '.jpg', c])
  };
  const dlg = document.getElementById('gal'), img = document.getElementById('galImg'), cap = document.getElementById('galCap');
