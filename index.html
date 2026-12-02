@@ -247,9 +247,75 @@ input::placeholder{color:#7f927f}
 @media(max-width:900px){.reg{grid-template-columns:minmax(0,1fr)}.reg-intro{position:static}}
 @media(max-width:600px){.row2,.pay{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* tango silhouettes */
+#about,#schedule,#pricing,#contact{position:relative;overflow:hidden}
+#about>.wrap,#schedule>.wrap,#pricing>.wrap,#contact>.wrap{position:relative;z-index:1}
+.tg-deco{position:absolute;pointer-events:none;color:var(--ink);opacity:.07;height:clamp(150px,20vw,260px);width:auto;aspect-ratio:2/3}
+.tg-deco.orange{color:var(--orange);opacity:.12}
+.tg-deco.tr{top:clamp(16px,3vw,40px);right:clamp(8px,4vw,60px)}
+.tg-deco.br{bottom:0;right:clamp(8px,4vw,60px)}
+.tg-deco.flip{transform:scaleX(-1)}
+.tg-deco.bl{bottom:0;left:clamp(30%,34vw,520px)}
+.tg-deco.sm{height:clamp(100px,11vw,145px)}
+@media(max-width:720px){.tg-deco{height:120px}.tg-deco.bl{left:auto;right:12px}.tg-deco.sm{height:90px}}
+.foot-tango{display:flex;gap:18px;color:var(--ink);opacity:.35}
+.foot-tango svg{height:44px;width:auto;aspect-ratio:2/3}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <!-- walk: leader stepping forward, follower stepping back, close embrace -->
+ <symbol id="tgWalk" viewBox="0 0 200 300">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M84 62 L90 150" stroke-width="30"/>
+   <path d="M86 150 L66 218 L50 284 M94 150 L114 214 L126 282" stroke-width="13"/>
+   <path d="M42 288 L58 286 M124 286 L140 286" stroke-width="7"/>
+   <path d="M90 78 L126 96" stroke-width="10"/>
+   <path d="M80 74 L98 50 L112 40" stroke-width="9"/>
+   <path d="M122 64 L124 136" stroke-width="20"/>
+   <path d="M120 150 L118 218 L106 282 M128 150 L146 214 L170 278" stroke-width="9"/>
+   <path d="M98 284 L110 283 M166 276 L178 282" stroke-width="5"/>
+   <path d="M118 72 L104 60 L112 42" stroke-width="7"/>
+  </g>
+  <path d="M110 126 L138 126 Q150 160 158 200 Q132 210 106 200 Q106 162 110 126 Z" fill="currentColor"/>
+  <circle cx="86" cy="36" r="16" fill="currentColor"/><circle cx="122" cy="42" r="14" fill="currentColor"/><circle cx="134" cy="34" r="7" fill="currentColor"/>
+ </symbol>
+ <!-- boleo: follower's free leg whips up behind -->
+ <symbol id="tgBoleo" viewBox="0 0 200 300">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M80 62 L82 150" stroke-width="30"/>
+   <path d="M78 150 L70 218 L64 284 M88 150 L98 218 L100 284" stroke-width="13"/>
+   <path d="M56 288 L72 287 M98 288 L114 287" stroke-width="7"/>
+   <path d="M88 80 L120 96" stroke-width="10"/>
+   <path d="M76 74 L92 50 L106 40" stroke-width="9"/>
+   <path d="M118 64 L116 136" stroke-width="20"/>
+   <path d="M114 170 L112 228 L110 284" stroke-width="9"/>
+   <path d="M126 176 L146 226 L182 196" stroke-width="9"/>
+   <path d="M104 285 L118 285 M182 196 L190 184" stroke-width="5"/>
+   <path d="M112 72 L98 60 L106 42" stroke-width="7"/>
+  </g>
+  <path d="M104 126 L132 126 Q146 156 150 186 Q126 196 102 188 Q102 156 104 126 Z" fill="currentColor"/>
+  <circle cx="82" cy="36" r="16" fill="currentColor"/><circle cx="118" cy="42" r="14" fill="currentColor"/><circle cx="130" cy="34" r="7" fill="currentColor"/>
+ </symbol>
+ <!-- volcada: follower leans into the leader, feet far back -->
+ <symbol id="tgLean" viewBox="0 0 200 300">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M70 66 L66 152" stroke-width="30"/>
+   <path d="M62 152 L50 220 L40 284 M72 152 L82 220 L86 284" stroke-width="13"/>
+   <path d="M32 288 L48 287 M84 288 L100 287" stroke-width="7"/>
+   <path d="M78 84 L104 92" stroke-width="10"/>
+   <path d="M66 78 L84 54 L98 48" stroke-width="9"/>
+   <path d="M102 72 L132 138" stroke-width="20"/>
+   <path d="M162 186 L172 236 L184 282 M148 190 L142 238 L128 276" stroke-width="9"/>
+   <path d="M180 285 L194 286 M122 280 L132 284" stroke-width="5"/>
+   <path d="M100 78 L90 62 L98 50" stroke-width="7"/>
+  </g>
+  <path d="M120 126 L146 116 Q166 148 176 186 Q154 198 132 192 Q126 158 120 126 Z" fill="currentColor"/>
+  <circle cx="72" cy="40" r="16" fill="currentColor"/><circle cx="102" cy="52" r="14" fill="currentColor"/><circle cx="112" cy="42" r="7" fill="currentColor"/>
+ </symbol>
+</svg>
+
 
 <header>
  <nav aria-label="Main">
@@ -361,6 +427,8 @@ input::placeholder{color:#7f927f}
  </section>
 
  <section class="band" id="about">
+  <svg class="tg-deco bl" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgWalk"/></svg>
+  
   <div class="wrap about">
    <div>
     <h2>A wild tango experience in Bengaluru</h2>
@@ -374,6 +442,8 @@ input::placeholder{color:#7f927f}
  </section>
 
  <section class="band alt" id="schedule">
+  <svg class="tg-deco tr" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgBoleo"/></svg>
+  
   <div class="wrap">
    <h2>Schedule</h2>
    <p class="note">Buffet dinner is served at 7:30 PM every marathon night and is included in all prices.</p>
@@ -555,6 +625,8 @@ input::placeholder{color:#7f927f}
  </section>
 
  <section class="band alt" id="pricing">
+  <svg class="tg-deco tr sm" viewBox="0 0 200 300" aria-hidden="true"><use href="#tgLean"/></svg>
+  
   <div class="wrap">
    <h2>Pricing</h2>
    <p class="note">Buffet dinner is included in all prices. Prices are per person.</p>
@@ -763,6 +835,7 @@ input::placeholder{color:#7f927f}
  </section>
 
  <section class="band alt" id="contact">
+  
   <div class="wrap contact">
    <div>
     <h2>Contact</h2>
@@ -787,6 +860,7 @@ input::placeholder{color:#7f927f}
 
 <footer class="band" style="padding-block:28px">
  <div class="wrap">
+  <span class="foot-tango" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#tgWalk"/></svg><svg viewBox="0 0 200 300"><use href="#tgBoleo"/></svg><svg viewBox="0 0 200 300"><use href="#tgLean"/></svg></span>
   <span>Bengalurathon 2027 · Tango Marathon · 9th edition</span>
   <span>January 22–24, 2027 · Bengaluru, India · <a href="https://www.instagram.com/bengalurathon/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/g/1AJNjK3X82/" target="_blank" rel="noopener">Facebook</a></span>
  </div>
