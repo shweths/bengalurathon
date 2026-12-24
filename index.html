@@ -834,8 +834,8 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
      <table>
       <thead><tr><th>Ticket</th><th>Dates</th><th>3 days</th><th>2 days</th><th>1 day</th></tr></thead>
       <tbody>
-       <tr data-from="2026-12-10" data-to="2027-01-01"><td>Early bird</td><td>Dec 10 – Jan 1</td><td>₹5,000</td><td>₹4,200</td><td>₹2,100</td></tr>
-       <tr data-from="2027-01-02" data-to="2027-01-15"><td>Second in line</td><td>Jan 2 – Jan 15</td><td>₹5,500</td><td>₹4,800</td><td>₹2,400</td></tr>
+       <tr data-from="2026-12-10" data-to="2027-01-03"><td>Early bird</td><td>Dec 10 – Jan 3</td><td>₹5,000</td><td>₹4,200</td><td>₹2,100</td></tr>
+       <tr data-from="2027-01-04" data-to="2027-01-15"><td>Second in line</td><td>Jan 4 – Jan 15</td><td>₹5,500</td><td>₹4,800</td><td>₹2,400</td></tr>
        <tr data-from="2027-01-16" data-to="2027-01-24"><td>Final price</td><td>Jan 16 – at the door</td><td>₹6,300</td><td>₹5,200</td><td>₹2,600</td></tr>
        <tr data-from="2026-12-10" data-to="2027-01-15"><td>International<small>Visitors from abroad</small></td><td>Dec 10 – Jan 15</td><td>₹7,000</td><td>₹5,400</td><td>₹2,700</td></tr>
        <tr data-from="2027-01-16" data-to="2027-01-24"><td>International<small>Visitors from abroad</small></td><td>Jan 16 – at the door</td><td>₹8,000</td><td>₹7,000</td><td>₹3,500</td></tr>
@@ -1112,8 +1112,8 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxaj1TeOBcrn60vb4gpNAEt9lBr44_1eZBz04Qq62pZCdVWmEC0Be3hUxsIxKSkHdOYg/exec';
 
  const PRICES = {
-  early:     {label: 'Early bird price (until Jan 1)',        1: 2100, 2: 4200, 3: 5000},
-  second:    {label: 'Second-in-line price (Jan 2 – 15)',     1: 2400, 2: 4800, 3: 5500},
+  early:     {label: 'Early bird price (until Jan 3)',        1: 2100, 2: 4200, 3: 5000},
+  second:    {label: 'Second-in-line price (Jan 4 – 15)',     1: 2400, 2: 4800, 3: 5500},
   final:     {label: 'Final price (from Jan 16)',             1: 2600, 2: 5200, 3: 6300},
   intlEarly: {label: 'International price (until Jan 15)',    1: 2700, 2: 5400, 3: 7000},
   intlFinal: {label: 'International price (from Jan 16)',     1: 3500, 2: 7000, 3: 8000}
@@ -1137,7 +1137,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
    const early = today < OPENS;
    document.getElementById('closedTitle').textContent = early ? 'Registration opens on 10 December' : 'Registration has closed';
    document.getElementById('closedText').textContent = early
-    ? 'Online registration is open from 10 December 2026 to 24 January 2027. Early bird prices apply from 10 December to 1 January.'
+    ? 'Online registration is open from 10 December 2026 to 24 January 2027. Early bird prices apply from 10 December to 3 January.'
     : 'Online registration closed on 24 January 2027. Thank you to everyone who danced with us!';
    box.hidden = false;
    document.getElementById('regForm').hidden = true;
@@ -1154,7 +1154,7 @@ button.frame:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
  function tier() {
   const t = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'}); // YYYY-MM-DD in India time
   if (val('residency') === 'Abroad') return t <= '2027-01-15' ? 'intlEarly' : 'intlFinal';
-  if (t <= '2027-01-01') return 'early';
+  if (t <= '2027-01-03') return 'early';
   return t <= '2027-01-15' ? 'second' : 'final';
  }
 
