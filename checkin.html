@@ -179,7 +179,8 @@ button.busy{opacity:1!important}
   // payment
   const pay = el('div', 'row');
   if (d.paid) {
-   pay.append(el('span', 'badge paid', 'Paid'), el('span', 'muted', inr(d.total)));
+   const crew = d.status && !/^paid$/i.test(d.status);
+   pay.append(el('span', 'badge paid', crew ? d.status : 'Paid'), el('span', 'muted', crew ? 'No payment needed' : inr(d.total)));
    if (d.paymentNote) pay.append(el('div', 'note', d.paymentNote));
   } else {
    const left = el('div'); left.append(el('span', 'badge unpaid', 'Not paid'), el('div', 'note', 'Collect the payment before letting them in.'));
@@ -268,7 +269,7 @@ button.busy{opacity:1!important}
    if (!out.results.length) box.append(el('p', 'muted', 'No dancers found.'));
    out.results.forEach(d => {
     const b = el('button', 'result', d.name); b.type = 'button';
-    b.append(el('small', '', d.days + ' \u00b7 ' + (d.paid ? 'Paid' : 'Not paid') + ' \u00b7 ' + d.mobile));
+    b.append(el('small', '', d.days + ' \u00b7 ' + (d.paid ? (d.status || 'Paid') : 'Not paid') + ' \u00b7 ' + d.mobile));
     b.onclick = () => lookup(d.ticket);
     box.append(b);
    });
